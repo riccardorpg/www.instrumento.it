@@ -182,6 +182,11 @@
 }
 .internal-area .content-wrap h6:not(.modal-title):not(.rpg_keep) { font-size: 1.05rem; }
 .internal-area .content-wrap h5:not(.modal-title):not(.rpg_keep) { font-size: 1.25rem; }
+/* Nelle intestazioni delle card (fondo grigio) il titolo è blu notte invece che oro. */
+.internal-area .content-wrap .card-header h5:not(.rpg_keep),
+.internal-area .content-wrap .card-header h6:not(.rpg_keep) { color: var(--eb-brand) !important; }
+[data-theme-resolved="dark"] .internal-area .content-wrap .card-header h5:not(.rpg_keep),
+[data-theme-resolved="dark"] .internal-area .content-wrap .card-header h6:not(.rpg_keep) { color: var(--eb-brand-light) !important; }
 
 /* ----- Tabelle ----- */
 .internal-area table.table thead th { background-color: var(--eb-brand) !important; color: #fff !important; box-shadow: none !important; vertical-align: middle; }

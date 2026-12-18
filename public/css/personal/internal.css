@@ -37,7 +37,9 @@
     --rpg-accent-rgb: 96, 165, 250;
     --rpg-ink: #111111;                 /* contrasto: testi scuri, voce attiva del menu */
     --rpg-black: #000000;               /* contrasto forte */
-    --rpg-surface: #60a5fa;             /* fondi pieni: pannello laterale, titolo pagina, testate tabelle */
+    --rpg-surface: #60a5fa;             /* fondo pieno azzurro: action bar */
+    --rpg-side-bg: #1d4ed8;             /* pannello laterale: blu scuro, ci sta il logo bianco (marchio azzurro) */
+    --rpg-side-active: #bfdbfe;         /* voce attiva / al passaggio nel pannello laterale */
     --rpg-page-bg: #f3f4f6;             /* fondo del contenuto, su cui stanno le card bianche */
     --rpg-line: #e5e7eb;                /* fili di separazione (righe, intestazioni, tab) */
     --rpg-muted: #6b7280;               /* testi secondari: breadcrumb, tab non attive */
@@ -68,21 +70,21 @@
 }
 
 /* ----- Pannello laterale: sempre aperto da 992px in su (niente open-header), largo 220px;
-   azzurro, filo blu, logo in alto; voce attiva in #111 ----- */
+   blu #1d4ed8 con il logo bianco in alto, voce attiva in azzurro chiaro ----- */
 /* La larghezza sta sul body: serve anche al margine di #wrapper, non solo a #header. */
 .side-header {
     --cnvs-side-header-width: 220px;
     --cnvs-side-header-padding-gutters: 20px;
 }
 .side-header #header {
-    --cnvs-side-header-bg: var(--rpg-surface);
+    --cnvs-side-header-bg: var(--rpg-side-bg);
     --cnvs-primary-menu-font-weight: 500;
     --cnvs-primary-menu-submenu-font-weight: 500;
     --cnvs-primary-menu-submenu-hover-font-weight: 500;
     --cnvs-primary-menu-ls: .5px;
 }
 .side-header #header,
-.is-expanded-menu.side-header #header { border-color: var(--eb-brand) !important; border-width: 2px !important; border-right-style: solid !important; }
+.is-expanded-menu.side-header #header { border-color: var(--eb-brand-dark) !important; border-width: 1px !important; border-right-style: solid !important; }
 .side-header #header-wrap { border-bottom: 1px solid rgba(255, 255, 255, .35); }
 /* Divider fra i gruppi del menu laterale (anche nei sottomenu): stesso margine ovunque. */
 .side-header #header .menu-item > hr { margin: .5rem 0 !important; }
@@ -97,7 +99,7 @@
 .side-header .menu-container .menu-item .menu-link:hover,
 .side-header .menu-container .menu-item .menu-link:hover > div,
 .side-header .menu-container .menu-item.current > .menu-link,
-.side-header .menu-container .menu-item.current > .menu-link > div { color: var(--rpg-ink) !important; }
+.side-header .menu-container .menu-item.current > .menu-link > div { color: var(--rpg-side-active) !important; }
 .side-header button.sub-menu-trigger { color: #fff !important; }
 .side-header .cnvs-hamburger .cnvs-hamburger-inner,
 .side-header .cnvs-hamburger .cnvs-hamburger-inner::after,
@@ -138,8 +140,8 @@
 .internal-area .page-title .breadcrumb a:hover { color: var(--eb-brand) !important; }
 .internal-area .page-title .breadcrumb-item.active { color: var(--eb-brand) !important; font-weight: 500; }
 
-/* ----- Action bar: chiara, voci maiuscole #111 con icona, blu al passaggio ----- */
-#actionBar { background-color: var(--dm-surface) !important; border-bottom: 1px solid var(--rpg-line); padding: 4px 0; }
+/* ----- Action bar: azzurra, voci maiuscole #111 con icona, bianche al passaggio ----- */
+#actionBar { background-color: var(--rpg-surface) !important; border-bottom: 0; padding: 4px 0; }
 @media (min-width: 768px) { #actionBar { min-height: 42px; } }
 #actionBar .nav-link {
     padding: 6px 14px;
@@ -150,8 +152,6 @@
     font-weight: 500;
     text-decoration: none;
 }
-[data-theme-resolved="dark"] #actionBar .nav-link { color: #e8e8e8 !important; }
-[data-theme-resolved="dark"] #actionBar .nav-link:hover { color: var(--rpg-accent) !important; }
 /* Icona e testo centrati fra loro e nella barra: l'icona inline (Bootstrap Icons) allargava la
    riga e spingeva il testo ~6px sotto il centro. */
 #actionBar .nav-link {
@@ -162,11 +162,11 @@
 }
 #actionBar .nav-link i { margin: 0; line-height: 1; display: inline-flex; }
 #actionBar .navbar-nav { align-items: center; }
-/* Al passaggio solo il colore blu, niente ombreggiatura: custom.css dà a tutti i nav-link delle
+/* Al passaggio solo il colore bianco, niente ombreggiatura: custom.css dà a tutti i nav-link delle
    navbar uno sfondo scuro in hover. */
 #actionBar .nav-link:hover,
 #actionBar .nav-link:focus,
-#actionBar ul.navbar-nav li.nav-item a.nav-link:hover { color: var(--eb-brand) !important; background-color: transparent !important; box-shadow: none !important; }
+#actionBar ul.navbar-nav li.nav-item a.nav-link:hover { color: #fff !important; background-color: transparent !important; box-shadow: none !important; }
 /* Telefono: "Elenco azioni" è un pulsante blu con testo bianco. */
 #actionBar .navbar-toggler {
     background-color: var(--eb-brand) !important;
@@ -179,13 +179,17 @@
 #actionBar .navbar-toggler:hover { background-color: var(--eb-brand-dark) !important; }
 
 /* custom.css definisce bg_pr in arancio (eredità del tema): nell'area interna è il blu del brand;
-   la testata del pannello laterale ha il fondo azzurro del pannello. */
+   la testata del pannello laterale ha il fondo blu del pannello. */
 .internal-area .bg_pr { background-color: var(--eb-brand) !important; }
-.internal-area #header-wrap { background-color: var(--rpg-surface) !important; }
+.internal-area #header-wrap { background-color: var(--rpg-side-bg) !important; }
 
 /* ----- Contenuto: fondo grigio chiaro su cui stanno le card bianche, margini di 2rem ----- */
 .internal-area #content,
 .internal-area .content-wrap { background-color: var(--rpg-page-bg); }
+/* Il grigio arriva fino in fondo alla finestra anche con poco contenuto: il wrapper è alto almeno
+   quanto la finestra e ha lo stesso fondo (intestazione e action bar hanno il loro). */
+body.internal-area { background-color: var(--rpg-page-bg); }
+.internal-area #wrapper { min-height: 100vh; min-height: 100dvh; background-color: var(--rpg-page-bg) !important; }
 .internal-area .content-wrap { --cnvs-content-padding: 2rem; }
 
 /* ----- Titoli di sezione nei contenuti: #111, peso 600, non maiuscoli ----- */

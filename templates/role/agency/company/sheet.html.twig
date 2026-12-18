@@ -33,64 +33,74 @@
                     <div class="row g-4">
                         <div class="col-lg-9">
                             {# ===== 7.1.9.1 Dati anagrafici ===== #}
-                            <div class="d-flex justify-content-between align-items-center mb-2" style="min-height:46px">
-                                <h5 class="m_b_none">Dati anagrafici</h5>
-                                {% if canEdit %}
-                                    <a href="javascript:companyProfileOpen()" class="button button-3d button-mini button-amber m_none">Modifica</a>
-                                {% endif %}
+                            <div class="card m_b_30p">
+                                <div class="card-header bg-white d-flex justify-content-between align-items-center" style="min-height:46px">
+                                    <h5 class="m_b_none">Dati anagrafici</h5>
+                                    {% if canEdit %}
+                                        <a href="javascript:companyProfileOpen()" class="button button-3d button-mini button-amber m_none">Modifica</a>
+                                    {% endif %}
+                                </div>
+                                <div class="card-body py-2">
+                                    <table class="table table-borderless table-hover align-middle m_b_none v_a_m">
+                                        <tr><th style="width:30%">Ragione sociale / Nome</th><td>{{ company.name }}</td></tr>
+                                        <tr><th>Tipo</th><td>{{ company.clientTypeLabel }}</td></tr>
+                                        <tr>
+                                            <th>Indirizzo</th>
+                                            <td>{{ company.address ? company.address ~ (company.civic ? ', ' ~ company.civic : '') : '-' }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Città</th>
+                                            <td>
+                                                {# City ha __toString: "Comune (SIGLA)", come nella scheda cliente dell'admin. #}
+                                                {% if company.city %}
+                                                    {{ company.zip ? company.zip.code ~ ' ' : '' }}{{ company.city }}
+                                                {% else %}-{% endif %}
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
                             </div>
-                            <table class="table align-middle m_b_30p v_a_m">
-                                <tr><th style="width:30%">Ragione sociale / Nome</th><td>{{ company.name }}</td></tr>
-                                <tr><th>Tipo</th><td>{{ company.clientTypeLabel }}</td></tr>
-                                <tr>
-                                    <th>Indirizzo</th>
-                                    <td>{{ company.address ? company.address ~ (company.civic ? ', ' ~ company.civic : '') : '-' }}</td>
-                                </tr>
-                                <tr>
-                                    <th>Città</th>
-                                    <td>
-                                        {# City ha __toString: "Comune (SIGLA)", come nella scheda cliente dell'admin. #}
-                                        {% if company.city %}
-                                            {{ company.zip ? company.zip.code ~ ' ' : '' }}{{ company.city }}
-                                        {% else %}-{% endif %}
-                                    </td>
-                                </tr>
-                            </table>
 
                             {# ===== 7.1.9.1 Dati fiscali ===== #}
-                            <div class="d-flex justify-content-between align-items-center mb-2" style="min-height:46px">
-                                <h5 class="m_b_none">Dati fiscali</h5>
-                                {% if canEdit %}
-                                    <a href="javascript:companyTaxOpen()" class="button button-3d button-mini button-amber m_none">Modifica</a>
-                                {% endif %}
+                            <div class="card">
+                                <div class="card-header bg-white d-flex justify-content-between align-items-center" style="min-height:46px">
+                                    <h5 class="m_b_none">Dati fiscali</h5>
+                                    {% if canEdit %}
+                                        <a href="javascript:companyTaxOpen()" class="button button-3d button-mini button-amber m_none">Modifica</a>
+                                    {% endif %}
+                                </div>
+                                <div class="card-body py-2">
+                                    <table class="table table-borderless table-hover align-middle m_b_none v_a_m">
+                                        <tr><th style="width:30%">Partita IVA</th><td>{{ company.vatNumber ?: '-' }}</td></tr>
+                                        <tr><th>Codice fiscale</th><td>{{ company.taxCode ?: '-' }}</td></tr>
+                                        <tr><th>Codice SDI</th><td>{{ company.sdi ?: '-' }}</td></tr>
+                                        <tr><th>PEC</th><td>{{ company.pec ?: '-' }}</td></tr>
+                                    </table>
+                                </div>
                             </div>
-                            <table class="table align-middle m_b_none v_a_m">
-                                <tr><th style="width:30%">Partita IVA</th><td>{{ company.vatNumber ?: '-' }}</td></tr>
-                                <tr><th>Codice fiscale</th><td>{{ company.taxCode ?: '-' }}</td></tr>
-                                <tr><th>Codice SDI</th><td>{{ company.sdi ?: '-' }}</td></tr>
-                                <tr><th>PEC</th><td>{{ company.pec ?: '-' }}</td></tr>
-                            </table>
                         </div>
 
                         {# ===== 7.1.9.8 Logo ===== #}
                         <div class="col-lg-3">
-                            <div class="d-flex justify-content-between align-items-center mb-2" style="min-height:46px">
-                                <h5 class="m_b_none">Logo</h5>
-                                {% if canEdit %}
-                                    <a href="javascript:companyLogoShow()" class="button button-3d button-mini button-amber m_none">Modifica</a>
-                                {% endif %}
-                            </div>
-                            <div class="border rounded p-3 txt_a_c">
-                                {% if company.logo %}
-                                    <img src="{{ path('agency_company_logo_file') }}" alt="Logo {{ company.name }}" class="img-fluid" style="max-height:160px;">
+                            <div class="card">
+                                <div class="card-header bg-white d-flex justify-content-between align-items-center" style="min-height:46px">
+                                    <h5 class="m_b_none">Logo</h5>
                                     {% if canEdit %}
-                                        <div class="m_t_10p">
-                                            <a href="javascript:logoDelete('{{ path('agency_company_logo_delete') }}')" class="button button-3d button-mini button-red m_none">Rimuovi</a>
-                                        </div>
+                                        <a href="javascript:companyLogoShow()" class="button button-3d button-mini button-amber m_none">Modifica</a>
                                     {% endif %}
-                                {% else %}
-                                    <span class="op_07">Nessun logo caricato.</span>
-                                {% endif %}
+                                </div>
+                                <div class="card-body txt_a_c">
+                                    {% if company.logo %}
+                                        <img src="{{ path('agency_company_logo_file') }}" alt="Logo {{ company.name }}" class="img-fluid" style="max-height:160px;">
+                                        {% if canEdit %}
+                                            <div class="m_t_10p">
+                                                <a href="javascript:logoDelete('{{ path('agency_company_logo_delete') }}')" class="button button-3d button-mini button-red m_none">Rimuovi</a>
+                                            </div>
+                                        {% endif %}
+                                    {% else %}
+                                        <span class="op_07">Nessun logo caricato.</span>
+                                    {% endif %}
+                                </div>
                             </div>
                         </div>
                     </div>

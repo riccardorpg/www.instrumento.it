@@ -61,72 +61,82 @@
                 </li>
             </ul>
 
-            <div class="tab-content p_t_20p">
+            <div class="tab-content rpg_tab_cards">
 
                 {# ===== 12.3.1 Dati principali ===== #}
                 <div class="tab-pane fade show active" id="tab-dati">
-                    <table class="table align-middle m_b_none v_a_m">
-                        <tr>
-                            <th style="width:25%">Stato</th>
-                            <td>
-                                {{ practiceStatus.dot(practice.status, practice.statusLabel) }}
-                                {% if practice.canArchive %}
-                                    <span class="op_07 font_13">(completata dal notaio: puoi archiviarla)</span>
-                                {% endif %}
-                            </td>
-                        </tr>
-                        <tr><th>Codice</th><td>{{ practice.number }}</td></tr>
-                        <tr><th>Data creazione</th><td>{{ practice.createdAt ? practice.createdAt|date('d/m/Y') : '-' }}</td></tr>
-                        <tr><th>Tipo di pratica</th><td>{{ practice.typeLabel }}</td></tr>
-                        <tr>
-                            <th>Venditore</th>
-                            <td>
-                                {% if practice.seller %}
-                                    <a href="{{ path('agency_customer_sheet', {id: practice.seller.id}) }}">{{ practice.seller.fullName }}</a>
-                                    {% if practice.seller.fiscalCode %}<span class="op_07 font_13">({{ practice.seller.fiscalCode }})</span>{% endif %}
-                                {% else %}-{% endif %}
-                            </td>
-                        </tr>
-                        <tr>
-                            <th>Acquirente</th>
-                            <td>
-                                {% if practice.buyer %}
-                                    <a href="{{ path('agency_customer_sheet', {id: practice.buyer.id}) }}">{{ practice.buyer.fullName }}</a>
-                                    {% if practice.buyer.fiscalCode %}<span class="op_07 font_13">({{ practice.buyer.fiscalCode }})</span>{% endif %}
-                                {% else %}-{% endif %}
-                            </td>
-                        </tr>
-                        <tr><th>Indirizzo</th><td>{{ practice.address ?: '-' }}</td></tr>
-                        {# 12.2.9 / 17.1 È l'assegnazione a dare al notaio l'accesso alla pratica. #}
-                        <tr>
-                            <th>Notaio</th>
-                            <td>
-                                {% if practice.notary %}
-                                    {{ practice.notary.fullName }} <span class="op_07 font_13">({{ practice.notary.email }})</span>
-                                {% else %}
-                                    <span class="op_07">Nessuno: la pratica non è visibile in area notaio</span>
-                                {% endif %}
-                            </td>
-                        </tr>
-                        <tr><th>Oggetto</th><td>{{ practice.subject ? practice.subject|nl2br : '-' }}</td></tr>
-                        <tr>
-                            <th>Contrassegno</th>
-                            <td>
-                                {% if practice.mark %}
-                                    <span class="rpg_color_dot" style="background:{{ practice.mark.color }};" data-bs-toggle="tooltip" data-bs-title="{{ practice.mark.value }}"></span>
-                                {% else %}-{% endif %}
-                            </td>
-                        </tr>
-                        <tr>
-                            <th>Tag</th>
-                            <td>
-                                {% for t in practice.tags %}
-                                    <span class="rpg_color_dot" style="background:{{ t.color }};" data-bs-toggle="tooltip" data-bs-title="{{ t.value }}"></span>
-                                {% else %}-{% endfor %}
-                            </td>
-                        </tr>
-                        <tr><th>Spazio occupato</th><td>{{ practice.sizeMb > 0 ? practice.sizeMb|number_format(2, ',', '.') ~ ' MB' : '-' }}</td></tr>
-                    </table>
+                    <div class="card">
+                        <div class="card-header">
+                            <h5>Dati principali</h5>
+                            {% if canEdit %}
+                                {{ ico.action('javascript:practiceEditShow()', 'edit', 'Modifica', 'amber') }}
+                            {% endif %}
+                        </div>
+                        <div class="card-body py-2">
+                            <table class="table table-borderless table-hover align-middle m_b_none v_a_m">
+                                <tr>
+                                    <th style="width:25%">Stato</th>
+                                    <td>
+                                        {{ practiceStatus.dot(practice.status, practice.statusLabel) }}
+                                        {% if practice.canArchive %}
+                                            <span class="op_07 font_13">(completata dal notaio: puoi archiviarla)</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                <tr><th>Codice</th><td>{{ practice.number }}</td></tr>
+                                <tr><th>Data creazione</th><td>{{ practice.createdAt ? practice.createdAt|date('d/m/Y') : '-' }}</td></tr>
+                                <tr><th>Tipo di pratica</th><td>{{ practice.typeLabel }}</td></tr>
+                                <tr>
+                                    <th>Venditore</th>
+                                    <td>
+                                        {% if practice.seller %}
+                                            <a href="{{ path('agency_customer_sheet', {id: practice.seller.id}) }}">{{ practice.seller.fullName }}</a>
+                                            {% if practice.seller.fiscalCode %}<span class="op_07 font_13">({{ practice.seller.fiscalCode }})</span>{% endif %}
+                                        {% else %}-{% endif %}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Acquirente</th>
+                                    <td>
+                                        {% if practice.buyer %}
+                                            <a href="{{ path('agency_customer_sheet', {id: practice.buyer.id}) }}">{{ practice.buyer.fullName }}</a>
+                                            {% if practice.buyer.fiscalCode %}<span class="op_07 font_13">({{ practice.buyer.fiscalCode }})</span>{% endif %}
+                                        {% else %}-{% endif %}
+                                    </td>
+                                </tr>
+                                <tr><th>Indirizzo</th><td>{{ practice.address ?: '-' }}</td></tr>
+                                {# 12.2.9 / 17.1 È l'assegnazione a dare al notaio l'accesso alla pratica. #}
+                                <tr>
+                                    <th>Notaio</th>
+                                    <td>
+                                        {% if practice.notary %}
+                                            {{ practice.notary.fullName }} <span class="op_07 font_13">({{ practice.notary.email }})</span>
+                                        {% else %}
+                                            <span class="op_07">Nessuno: la pratica non è visibile in area notaio</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                <tr><th>Oggetto</th><td>{{ practice.subject ? practice.subject|nl2br : '-' }}</td></tr>
+                                <tr>
+                                    <th>Contrassegno</th>
+                                    <td>
+                                        {% if practice.mark %}
+                                            <span class="rpg_color_dot" style="background:{{ practice.mark.color }};" data-bs-toggle="tooltip" data-bs-title="{{ practice.mark.value }}"></span>
+                                        {% else %}-{% endif %}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Tag</th>
+                                    <td>
+                                        {% for t in practice.tags %}
+                                            <span class="rpg_color_dot" style="background:{{ t.color }};" data-bs-toggle="tooltip" data-bs-title="{{ t.value }}"></span>
+                                        {% else %}-{% endfor %}
+                                    </td>
+                                </tr>
+                                <tr><th>Spazio occupato</th><td>{{ practice.sizeMb > 0 ? practice.sizeMb|number_format(2, ',', '.') ~ ' MB' : '-' }}</td></tr>
+                            </table>
+                        </div>
+                    </div>
                 </div>
 
                 {# ===== 12.3.2 Gestione documentale ===== #}
@@ -156,135 +166,137 @@
                         </div>
                     {% endif %}
 
-                    {# A sinistra lo scarico (documenti in ZIP; per l'archiviata l'archivio, sul server Aruba),
-                       a destra le azioni sui documenti quando sono modificabili. #}
-                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 m_b_10p">
-                        <div>
-                            {% if practice.hasArchive %}
-                                {# 12.3.6 Archivio della pratica: lo ZIP dei documenti sull'Object Storage di Aruba #}
-                                <a href="{{ path('agency_practice_archive_download', {id: practice.id}) }}" class="button button-3d button-mini button-pr m-0"
-                                   data-bs-toggle="tooltip" data-bs-title="ZIP dei documenti, dall'archivio su Aruba">Scarica archivio</a>
-                            {% else %}
-                                {# Anche le pratiche archiviate prima dell'archivio su Aruba: i loro file sono ancora sul server. #}
-                                <a href="{{ path('agency_practice_documents_download', {id: practice.id}) }}" class="button button-3d button-mini button-pr m-0">Scarica documenti</a>
-                            {% endif %}
-                        </div>
-                        {% if canEditDocuments %}
-                            <div class="d-flex gap-2">
-                                {# 12.3.2.6 Nuovo allegato: la riga documentale si sceglie nel modale. #}
-                                <a href="javascript:documentNewOpen()" class="button button-3d button-mini button-green m-0">Nuovo allegato</a>
-                                {# 12.3.2.7 Invia notifica aggiornamento file #}
-                                <a href="javascript:practiceNotifyShow()" class="button button-3d button-mini button-green m-0">Invia notifica</a>
+                    <div class="card">
+                        {# Nell'intestazione lo scarico (documenti in ZIP; per l'archiviata l'archivio, sul server Aruba)
+                           e le azioni sui documenti quando sono modificabili. #}
+                        <div class="card-header">
+                            <h5>Documenti</h5>
+                            <div class="d-flex align-items-center flex-wrap gap-2">
+                                {% if practice.hasArchive %}
+                                    {# 12.3.6 Archivio della pratica: lo ZIP dei documenti sull'Object Storage di Aruba #}
+                                    <a href="{{ path('agency_practice_archive_download', {id: practice.id}) }}" class="button button-3d button-mini button-pr m-0"
+                                       data-bs-toggle="tooltip" data-bs-title="ZIP dei documenti, dall'archivio su Aruba">Scarica archivio</a>
+                                {% else %}
+                                    {# Anche le pratiche archiviate prima dell'archivio su Aruba: i loro file sono ancora sul server. #}
+                                    <a href="{{ path('agency_practice_documents_download', {id: practice.id}) }}" class="button button-3d button-mini button-pr m-0">Scarica documenti</a>
+                                {% endif %}
+                                {% if canEditDocuments %}
+                                    {# 12.3.2.7 Invia notifica aggiornamento file #}
+                                    <a href="javascript:practiceNotifyShow()" class="button button-3d button-mini button-green m-0">Invia notifica</a>
+                                    {# 12.3.2.6 Nuovo allegato: la riga documentale si sceglie nel modale. #}
+                                    {{ ico.action('javascript:documentNewOpen()', 'add', 'Nuovo allegato', 'green') }}
+                                {% endif %}
                             </div>
-                        {% endif %}
-                    </div>
-
-                    <table class="table table-bordered align-middle m_b_none v_a_m">
-                        <thead>
-                            <tr>
-                                <th>Documento</th>
-                                <th class="td_w_120p txt_a_c">Richiesto</th>
-                                <th class="td_w_150p txt_a_c">Stato</th>
-                                <th class="td_w_100p txt_a_c">Azioni</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                        {% for row in practice.practiceDocuments %}
-                            <tr class="{{ row.visible ? '' : 'op_05' }}">
-                                <td>
-                                    <strong>{{ row.label }}</strong>
-                                    {% if row.documentType and row.documentType.mortgage %}
-                                        <span class="rpg_color_dot bg-info m_l_5p" data-bs-toggle="tooltip" data-bs-title="Solo con mutuo"></span>
-                                    {% endif %}
-                                </td>
-                                {# 12.3.2.2 "Richiesto" lo decide il notaio: qui è in sola lettura. #}
-                                <td class="txt_a_c">
-                                    <span class="rpg_color_dot {{ row.visible ? 'bg-danger' : 'bg-secondary' }}" data-bs-toggle="tooltip"
-                                          data-bs-title="{{ row.visible ? 'Richiesto' : 'Non richiesto' }} (lo decide il notaio)"></span>
-                                </td>
-                                {# 12.3.2.4 Anche lo stato del documento è del notaio: l'agenzia carica, lui verifica. #}
-                                <td class="txt_a_c">
-                                    {% set statusDot = {verified: 'bg-success', to_verify: 'bg-warning', to_verify_agency: 'bg-info', to_upload: 'bg-danger'}[row.status]|default('bg-secondary') %}
-                                    <span class="rpg_color_dot {{ statusDot }}" data-bs-toggle="tooltip"
-                                          data-bs-title="{{ row.statusLabel }}: {{ row.status == 'to_verify_agency' ? 'il notaio chiede un nuovo allegato, caricalo e il documento torna a lui da verificare' : 'lo aggiorna il notaio' }}"></span>
-                                </td>
-                                <td class="txt_a_c text-nowrap">
-                                    {# 12.3.2.5 Gli allegati stanno nel pannello a tendina sotto la riga. #}
+                        </div>
+                        <div class="card-body p-0">
+                            <table class="table table-hover align-middle m_b_none v_a_m">
+                                <thead>
+                                    <tr>
+                                        <th>Documento</th>
+                                        <th class="td_w_120p txt_a_c">Richiesto</th>
+                                        <th class="td_w_150p txt_a_c">Stato</th>
+                                        <th class="td_w_100p txt_a_c">Azioni</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                {% for row in practice.practiceDocuments %}
+                                    <tr class="{{ row.visible ? '' : 'op_05' }}">
+                                        <td>
+                                            <strong>{{ row.label }}</strong>
+                                            {% if row.documentType and row.documentType.mortgage %}
+                                                <span class="rpg_color_dot bg-info m_l_5p" data-bs-toggle="tooltip" data-bs-title="Solo con mutuo"></span>
+                                            {% endif %}
+                                        </td>
+                                        {# 12.3.2.2 "Richiesto" lo decide il notaio: qui è in sola lettura. #}
+                                        <td class="txt_a_c">
+                                            <span class="rpg_color_dot {{ row.visible ? 'bg-danger' : 'bg-secondary' }}" data-bs-toggle="tooltip"
+                                                  data-bs-title="{{ row.visible ? 'Richiesto' : 'Non richiesto' }} (lo decide il notaio)"></span>
+                                        </td>
+                                        {# 12.3.2.4 Anche lo stato del documento è del notaio: l'agenzia carica, lui verifica. #}
+                                        <td class="txt_a_c">
+                                            {% set statusDot = {verified: 'bg-success', to_verify: 'bg-warning', to_verify_agency: 'bg-info', to_upload: 'bg-danger'}[row.status]|default('bg-secondary') %}
+                                            <span class="rpg_color_dot {{ statusDot }}" data-bs-toggle="tooltip"
+                                                  data-bs-title="{{ row.statusLabel }}: {{ row.status == 'to_verify_agency' ? 'il notaio chiede un nuovo allegato, caricalo e il documento torna a lui da verificare' : 'lo aggiorna il notaio' }}"></span>
+                                        </td>
+                                        <td class="txt_a_c text-nowrap">
+                                            {# 12.3.2.5 Gli allegati stanno nel pannello a tendina sotto la riga. #}
+                                            {% if row.hasFiles %}
+                                                {{ ico.action("javascript:docPanelToggle(" ~ row.id ~ ")", 'documents', 'Mostra allegati (' ~ row.documents|length ~ ')', 'pr') }}
+                                            {% else %}
+                                                {{ ico.disabled('documents-grey', 'Nessun allegato') }}
+                                            {% endif %}
+                                            {% if canEditDocuments %}
+                                                {{ ico.action("javascript:documentNewOpen(" ~ row.id ~ ")", 'add', 'Nuovo allegato', 'green') }}
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                    {# Pannello a tendina della riga: un allegato per riga, note per esteso. #}
                                     {% if row.hasFiles %}
-                                        {{ ico.action("javascript:docPanelToggle(" ~ row.id ~ ")", 'documents', 'Mostra allegati (' ~ row.documents|length ~ ')', 'pr') }}
-                                    {% else %}
-                                        {{ ico.disabled('documents-grey', 'Nessun allegato') }}
+                                        <tr>
+                                            <td colspan="4" class="p-0 border-0">
+                                                <div class="collapse" id="docPanel{{ row.id }}">
+                                                    <table class="table table-sm table-bordered align-middle m_b_none v_a_m">
+                                                        <thead>
+                                                            <tr>
+                                                                <th class="td_w_250p">Allegato</th>
+                                                                <th>Note agente</th>
+                                                                <th>Note notaio</th>
+                                                                <th class="td_w_150p">Ultimo aggiornamento</th>
+                                                                <th class="txt_a_c td_w_140p">Azioni</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                        {% for d in row.documents %}
+                                                            <tr>
+                                                                <td>
+                                                                    {{ d.originalFilename ?: d.name }}
+                                                                    {% if d.hasFile %}
+                                                                        {% if d.sizeBytes %}<div class="op_07 font_13">{{ (d.sizeBytes / 1024)|round }} KB</div>{% endif %}
+                                                                    {% elseif practice.hasArchive %}
+                                                                        <span class="rpg_color_dot bg-secondary m_l_5p" data-bs-toggle="tooltip" data-bs-title="Nell'archivio su Aruba"></span>
+                                                                    {% else %}
+                                                                        <span class="rpg_color_dot bg-danger m_l_5p" data-bs-toggle="tooltip" data-bs-title="Senza file"></span>
+                                                                    {% endif %}
+                                                                </td>
+                                                                <td class="font_13">{{ d.agentNote ?: '-' }}</td>
+                                                                <td class="font_13">{{ d.notaryNote ?: '-' }}</td>
+                                                                <td class="font_13">{{ (d.updatedAt ?? d.createdAt) ? (d.updatedAt ?? d.createdAt)|date('d/m/Y H:i') : '-' }}</td>
+                                                                <td class="txt_a_c text-nowrap">
+                                                                    {% if d.hasFile %}
+                                                                        {{ ico.action("javascript:docPreviewShow(" ~ path('agency_practice_document_preview', {id: practice.id, did: d.id})|json_encode ~ ", " ~ (d.originalFilename ?: d.name)|json_encode ~ ")", 'preview', 'Anteprima', 'pr') }}
+                                                                        {{ ico.action(path('agency_practice_document_download', {id: practice.id, did: d.id}), 'download', 'Scarica file', 'pr') }}
+                                                                    {% elseif practice.hasArchive %}
+                                                                        {{ ico.disabled('preview', 'Il file è nell\'archivio su Aruba') }}
+                                                                        {{ ico.disabled('download', 'Il file è nell\'archivio: usa "Scarica archivio"') }}
+                                                                    {% else %}
+                                                                        {{ ico.disabled('preview', 'Nessun file da mostrare') }}
+                                                                        {{ ico.disabled('download', 'Nessun file da scaricare') }}
+                                                                    {% endif %}
+                                                                    {% if canEditDocuments %}
+                                                                        {# 12.3.2.5.5 Modifica nome e note dell'agente #}
+                                                                        <a href="javascript:void(0)" class="d-inline-block m_r_5p" data-bs-toggle="tooltip"
+                                                                           data-bs-title="Modifica allegato" onclick="documentEditOpen(this)"
+                                                                           data-doc-id="{{ d.id }}" data-action="{{ path('agency_practice_sheet', {id: practice.id, edit_document: d.id}) }}" data-doc-name="{{ d.name }}" data-doc-note="{{ d.agentNote }}">
+                                                                            <img src="{{ asset(PATH_GRAPHICS ~ 'icons/edit.png') }}" class="icon_action icon_amber" alt="Modifica allegato">
+                                                                        </a>
+                                                                        {{ ico.action("javascript:documentDelete('" ~ path('agency_practice_document_delete', {id: practice.id, did: d.id}) ~ "')", 'delete', 'Elimina allegato', 'red') }}
+                                                                    {% endif %}
+                                                                </td>
+                                                            </tr>
+                                                        {% endfor %}
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </td>
+                                        </tr>
                                     {% endif %}
-                                    {% if canEditDocuments %}
-                                        {{ ico.action("javascript:documentNewOpen(" ~ row.id ~ ")", 'add', 'Nuovo allegato', 'green') }}
-                                    {% endif %}
-                                </td>
-                            </tr>
-                            {# Pannello a tendina della riga: un allegato per riga, note per esteso. #}
-                            {% if row.hasFiles %}
-                                <tr>
-                                    <td colspan="4" class="p-0 border-0">
-                                        <div class="collapse" id="docPanel{{ row.id }}">
-                                            <table class="table table-sm table-bordered align-middle m_b_none v_a_m">
-                                                <thead>
-                                                    <tr>
-                                                        <th class="td_w_250p">Allegato</th>
-                                                        <th>Note agente</th>
-                                                        <th>Note notaio</th>
-                                                        <th class="td_w_150p">Ultimo aggiornamento</th>
-                                                        <th class="txt_a_c td_w_140p">Azioni</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                {% for d in row.documents %}
-                                                    <tr>
-                                                        <td>
-                                                            {{ d.originalFilename ?: d.name }}
-                                                            {% if d.hasFile %}
-                                                                {% if d.sizeBytes %}<div class="op_07 font_13">{{ (d.sizeBytes / 1024)|round }} KB</div>{% endif %}
-                                                            {% elseif practice.hasArchive %}
-                                                                <span class="rpg_color_dot bg-secondary m_l_5p" data-bs-toggle="tooltip" data-bs-title="Nell'archivio su Aruba"></span>
-                                                            {% else %}
-                                                                <span class="rpg_color_dot bg-danger m_l_5p" data-bs-toggle="tooltip" data-bs-title="Senza file"></span>
-                                                            {% endif %}
-                                                        </td>
-                                                        <td class="font_13">{{ d.agentNote ?: '-' }}</td>
-                                                        <td class="font_13">{{ d.notaryNote ?: '-' }}</td>
-                                                        <td class="font_13">{{ (d.updatedAt ?? d.createdAt) ? (d.updatedAt ?? d.createdAt)|date('d/m/Y H:i') : '-' }}</td>
-                                                        <td class="txt_a_c text-nowrap">
-                                                            {% if d.hasFile %}
-                                                                {{ ico.action("javascript:docPreviewShow(" ~ path('agency_practice_document_preview', {id: practice.id, did: d.id})|json_encode ~ ", " ~ (d.originalFilename ?: d.name)|json_encode ~ ")", 'preview', 'Anteprima', 'pr') }}
-                                                                {{ ico.action(path('agency_practice_document_download', {id: practice.id, did: d.id}), 'download', 'Scarica file', 'pr') }}
-                                                            {% elseif practice.hasArchive %}
-                                                                {{ ico.disabled('preview', 'Il file è nell\'archivio su Aruba') }}
-                                                                {{ ico.disabled('download', 'Il file è nell\'archivio: usa "Scarica archivio"') }}
-                                                            {% else %}
-                                                                {{ ico.disabled('preview', 'Nessun file da mostrare') }}
-                                                                {{ ico.disabled('download', 'Nessun file da scaricare') }}
-                                                            {% endif %}
-                                                            {% if canEditDocuments %}
-                                                                {# 12.3.2.5.5 Modifica nome e note dell'agente #}
-                                                                <a href="javascript:void(0)" class="d-inline-block m_r_5p" data-bs-toggle="tooltip"
-                                                                   data-bs-title="Modifica allegato" onclick="documentEditOpen(this)"
-                                                                   data-doc-id="{{ d.id }}" data-action="{{ path('agency_practice_sheet', {id: practice.id, edit_document: d.id}) }}" data-doc-name="{{ d.name }}" data-doc-note="{{ d.agentNote }}">
-                                                                    <img src="{{ asset(PATH_GRAPHICS ~ 'icons/edit.png') }}" class="icon_action icon_amber" alt="Modifica allegato">
-                                                                </a>
-                                                                {{ ico.action("javascript:documentDelete('" ~ path('agency_practice_document_delete', {id: practice.id, did: d.id}) ~ "')", 'delete', 'Elimina allegato', 'red') }}
-                                                            {% endif %}
-                                                        </td>
-                                                    </tr>
-                                                {% endfor %}
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </td>
-                                </tr>
-                            {% endif %}
-                        {% else %}
-                            <tr><td colspan="4" class="op_07 text-center">Nessun documento previsto: configura i tipi di documento.</td></tr>
-                        {% endfor %}
-                        </tbody>
-                    </table>
+                                {% else %}
+                                    <tr><td colspan="4" class="op_07 text-center">Nessun documento previsto: configura i tipi di documento.</td></tr>
+                                {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
                 </div>
 
                 {# ===== 12.3.3 Gestione dello staff ===== #}
@@ -292,91 +304,100 @@
                     <p class="op_07 font_13">
                         Gli amministratori dell'agenzia accedono a tutte le pratiche. Qui sotto chi altro può aprire questa.
                     </p>
-                    {% if canEdit and staffMembers|length %}
-                        <div class="d-flex justify-content-end m_b_10p">
-                            <a href="javascript:practiceStaffOpen()" class="button button-3d button-mini button-amber m-0">Modifica</a>
+                    <div class="card">
+                        <div class="card-header">
+                            <h5>Accessi alla pratica</h5>
+                            {% if canEdit and staffMembers|length %}
+                                {{ ico.action('javascript:practiceStaffOpen()', 'edit', 'Modifica', 'amber') }}
+                            {% endif %}
                         </div>
-                    {% endif %}
-                    <table class="table table-bordered align-middle m_b_none v_a_m">
-                        <thead>
-                            <tr>
-                                <th>Cognome e nome</th>
-                                <th>E-mail</th>
-                                <th class="td_w_120p">Ruolo</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                        {% for u in practice.staff %}
-                            <tr>
-                                <td>{{ u.surname }} {{ u.name }}</td>
-                                <td>{{ u.email }}</td>
-                                <td class="txt_a_c"><span class="rpg_color_dot {{ u.staffRole == 'admin' ? 'bg-success' : (u.staffRole == 'internal' ? 'bg-primary' : 'bg-info') }}" data-bs-toggle="tooltip" data-bs-title="{{ u.staffRoleLabel }}"></span></td>
-                            </tr>
-                        {% else %}
-                            <tr><td colspan="3" class="op_07 text-center">
-                                {% if staffMembers|length %}
-                                    Nessun accesso assegnato: solo gli amministratori possono aprire questa pratica.
+                        <div class="card-body p-0">
+                            <table class="table table-hover align-middle m_b_none v_a_m">
+                                <thead>
+                                    <tr>
+                                        <th>Cognome e nome</th>
+                                        <th>E-mail</th>
+                                        <th class="td_w_120p">Ruolo</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                {% for u in practice.staff %}
+                                    <tr>
+                                        <td>{{ u.surname }} {{ u.name }}</td>
+                                        <td>{{ u.email }}</td>
+                                        <td class="txt_a_c"><span class="rpg_color_dot {{ u.staffRole == 'admin' ? 'bg-success' : (u.staffRole == 'internal' ? 'bg-primary' : 'bg-info') }}" data-bs-toggle="tooltip" data-bs-title="{{ u.staffRoleLabel }}"></span></td>
+                                    </tr>
                                 {% else %}
-                                    Nessun membro dello staff da abilitare: ci sono solo amministratori.
-                                {% endif %}
-                            </td></tr>
-                        {% endfor %}
-                        </tbody>
-                    </table>
+                                    <tr><td colspan="3" class="op_07 text-center">
+                                        {% if staffMembers|length %}
+                                            Nessun accesso assegnato: solo gli amministratori possono aprire questa pratica.
+                                        {% else %}
+                                            Nessun membro dello staff da abilitare: ci sono solo amministratori.
+                                        {% endif %}
+                                    </td></tr>
+                                {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
                 </div>
 
                 {# ===== 12.3.4 Gestione degli avvisi ===== #}
                 <div class="tab-pane fade" id="tab-avvisi">
-                    {% if canEdit %}
-                        <div class="d-flex justify-content-end m_b_10p">
-                            <a href="javascript:alertNewOpen()" class="button button-3d button-mini button-green m-0">Nuovo avviso</a>
+                    <div class="card">
+                        <div class="card-header">
+                            <h5>Avvisi</h5>
+                            {% if canEdit %}
+                                {{ ico.action('javascript:alertNewOpen()', 'add', 'Nuovo avviso', 'green') }}
+                            {% endif %}
                         </div>
-                    {% endif %}
-
-                    <table class="table table-bordered align-middle m_b_none v_a_m">
-                        <thead>
-                            <tr>
-                                <th class="td_w_150p">Ricorda in data</th>
-                                <th>Messaggio</th>
-                                <th class="td_w_100p txt_a_c">Notaio</th>
-                                <th class="td_w_100p txt_a_c">Azioni</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                        {# I suoi avvisi e quelli del notaio segnati "visibile agenzia" (questi in sola lettura) #}
-                        {% for a in practice.agencyAlerts %}
-                            <tr>
-                                <td>
-                                    {{ a.remindAt|date('d/m/Y') }}
-                                    {% if a.due %}<span class="badge bg-danger">scaduto</span>{% endif %}
-                                </td>
-                                <td>{{ a.message|nl2br }}</td>
-                                {# Avviso del notaio: in sola lettura; dell agenzia: mostrato al notaio? (pallino, il significato nel tooltip) #}
-                                {% set notaryLabel = a.visibleToNotary ? 'Visibile al notaio' : 'Solo per l\'agenzia' %}
-                                <td class="txt_a_c">
-                                    {% if a.byNotary %}
-                                        <span class="rpg_color_dot bg-secondary" data-bs-toggle="tooltip" data-bs-title="Avviso del notaio"></span>
-                                    {% else %}
-                                    <img src="{{ asset(PATH_GRAPHICS ~ 'icons/' ~ (a.visibleToNotary ? 'circle_green' : 'circle_grey') ~ '.png') }}" class="icon_status"
-                                         alt="{{ notaryLabel }}" data-bs-toggle="tooltip" data-bs-title="{{ notaryLabel }}">
-                                    {% endif %}
-                                </td>
-                                <td class="txt_a_c text-nowrap">
-                                    {% if canEdit and not a.byNotary %}
-                                        <a href="javascript:void(0)" class="d-inline-block m_r_5p" data-bs-toggle="tooltip" data-bs-title="Modifica"
-                                           onclick="alertEditOpen(this)"
-                                           data-id="{{ a.id }}" data-action="{{ path('agency_practice_sheet', {id: practice.id, edit_alert: a.id}) }}" data-date="{{ a.remindAt|date('d-m-Y') }}" data-message="{{ a.message }}" data-notary="{{ a.visibleToNotary ? 1 : 0 }}">
-                                            <img src="{{ asset(PATH_GRAPHICS ~ 'icons/edit.png') }}" class="icon_action icon_amber" alt="Modifica">
-                                        </a>
-                                        {{ ico.action("javascript:alertDelete('" ~ path('agency_practice_alert_delete', {id: practice.id, aid: a.id}) ~ "')", 'delete', 'Elimina', 'red') }}
-                                    {% else %}-{% endif %}
-                                </td>
-                            </tr>
-                        {% else %}
-                            <tr><td colspan="4" class="op_07 text-center">Nessun avviso inserito.</td></tr>
-                        {% endfor %}
-                        </tbody>
-                    </table>
+                        <div class="card-body p-0">
+                            <table class="table table-hover align-middle m_b_none v_a_m">
+                                <thead>
+                                    <tr>
+                                        <th class="td_w_150p">Ricorda in data</th>
+                                        <th>Messaggio</th>
+                                        <th class="td_w_100p txt_a_c">Notaio</th>
+                                        <th class="td_w_100p txt_a_c">Azioni</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                {# I suoi avvisi e quelli del notaio segnati "visibile agenzia" (questi in sola lettura) #}
+                                {% for a in practice.agencyAlerts %}
+                                    <tr>
+                                        <td>
+                                            {{ a.remindAt|date('d/m/Y') }}
+                                            {% if a.due %}<span class="badge bg-danger">scaduto</span>{% endif %}
+                                        </td>
+                                        <td>{{ a.message|nl2br }}</td>
+                                        {# Avviso del notaio: in sola lettura; dell agenzia: mostrato al notaio? (pallino, il significato nel tooltip) #}
+                                        {% set notaryLabel = a.visibleToNotary ? 'Visibile al notaio' : 'Solo per l\'agenzia' %}
+                                        <td class="txt_a_c">
+                                            {% if a.byNotary %}
+                                                <span class="rpg_color_dot bg-secondary" data-bs-toggle="tooltip" data-bs-title="Avviso del notaio"></span>
+                                            {% else %}
+                                            <img src="{{ asset(PATH_GRAPHICS ~ 'icons/' ~ (a.visibleToNotary ? 'circle_green' : 'circle_grey') ~ '.png') }}" class="icon_status"
+                                                 alt="{{ notaryLabel }}" data-bs-toggle="tooltip" data-bs-title="{{ notaryLabel }}">
+                                            {% endif %}
+                                        </td>
+                                        <td class="txt_a_c text-nowrap">
+                                            {% if canEdit and not a.byNotary %}
+                                                <a href="javascript:void(0)" class="d-inline-block m_r_5p" data-bs-toggle="tooltip" data-bs-title="Modifica"
+                                                   onclick="alertEditOpen(this)"
+                                                   data-id="{{ a.id }}" data-action="{{ path('agency_practice_sheet', {id: practice.id, edit_alert: a.id}) }}" data-date="{{ a.remindAt|date('d-m-Y') }}" data-message="{{ a.message }}" data-notary="{{ a.visibleToNotary ? 1 : 0 }}">
+                                                    <img src="{{ asset(PATH_GRAPHICS ~ 'icons/edit.png') }}" class="icon_action icon_amber" alt="Modifica">
+                                                </a>
+                                                {{ ico.action("javascript:alertDelete('" ~ path('agency_practice_alert_delete', {id: practice.id, aid: a.id}) ~ "')", 'delete', 'Elimina', 'red') }}
+                                            {% else %}-{% endif %}
+                                        </td>
+                                    </tr>
+                                {% else %}
+                                    <tr><td colspan="4" class="op_07 text-center">Nessun avviso inserito.</td></tr>
+                                {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
                 </div>
 
             </div>

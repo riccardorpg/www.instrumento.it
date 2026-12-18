@@ -38,87 +38,94 @@
                 <input type="hidden" id="docTypeFilter_direction" name="sortOrder" value="{{ filters.sortOrder }}">
             </form>
 
-            <table class="table table-hover table-bordered align-middle m_b_none v_a_m">
-                <thead>
-                    <tr class="tr_filter">
-                        <td></td>
-                        <td></td>
-                        <td>
-                            <div class="d-flex align-items-center gap-1">
-                                {{ ico.action(path('remove_filter', {route: 'agency_document_types'}), 'close', 'Escludi filtro', 'red') }}
-                                <input form="docTypeFilter" name="f_value" value="{{ filters.value }}" class="form-control form-control-sm">
-                            </div>
-                        </td>
-                        <td></td>
-                        <td class="txt_a_c text-nowrap">
-                            <button form="docTypeFilter" type="submit" class="btn p-0 border-0 bg-transparent" data-bs-toggle="tooltip" data-bs-title="Filtra">
-                                <img src="{{ asset(PATH_GRAPHICS ~ 'icons/search.png') }}" class="icon_action icon_green" alt="Filtra">
-                            </button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <th class="td_w_100p txt_a_c">Stato</th>
-                        <th class="td_w_50p txt_a_c">Priorità</th>
-                        <th>{{ ico.sort('Valore', 't.value') }}</th>
-                        <th class="td_w_100p txt_a_c">Mutuo</th>
-                        <th class="td_w_120p txt_a_c">Azioni</th>
-                    </tr>
-                </thead>
-                <tbody id="docTypeRows"
-                       data-sortable="{{ sortable ? 1 : 0 }}"
-                       data-offset="{{ priorityOffset }}"
-                       data-reorder-url="{{ path('agency_document_type_reorder') }}"
-                       data-reorder-token="{{ csrf_token('docTypeReorder') }}">
-                {% for t in records %}
-                    {% set used = t.id in usedTypeIds %}
-                    <tr class="doc-type-row"{% if sortable %} draggable="true"{% endif %} data-type-id="{{ t.id }}">
-                        <td class="txt_a_c">
-                            <img src="{{ asset(PATH_GRAPHICS ~ 'icons/' ~ (t.active ? 'circle_green' : 'circle_red') ~ '.png') }}"
-                                 class="icon_status" alt="{{ t.active ? 'Attivo' : 'Disattivo' }}"
-                                 data-bs-toggle="tooltip" data-bs-title="{{ t.active ? 'Attivo' : 'Disattivo' }}">
-                        </td>
-                        <td class="txt_a_c">
-                            {% if sortable %}<span class="drag-handle op_07" title="Trascina per riordinare" style="cursor:grab;">⠿</span>{% endif %}
-                            <span class="doc-type-priority m_l_5p">{{ t.priority + 1 }}</span>
-                        </td>
-                        <td>{{ t.value }}</td>
-                        <td class="txt_a_c">
-                            <img src="{{ asset(PATH_GRAPHICS ~ 'icons/' ~ (t.mortgage ? 'circle_green' : 'circle_grey') ~ '.png') }}"
-                                 class="icon_status" alt="{{ t.mortgage ? 'Sì' : 'No' }}"
-                                 data-bs-toggle="tooltip" data-bs-title="{{ t.mortgage ? 'Solo pratiche con mutuo' : 'Tutte le pratiche' }}">
-                        </td>
-                        <td class="txt_a_c text-nowrap">
-                          {% if is_granted('edit', 'configurations') %}
-                            {# 13.1.2 Attiva/disattiva #}
-                            {{ ico.action(
-                                "javascript:docTypeToggleAsk('" ~ path('agency_document_type_toggle', {id: t.id}) ~ "', '" ~ (t.active ? 'disattiverai' : 'attiverai') ~ " il tipo di documento " ~ t.value|e('js') ~ "')",
-                                'exchange',
-                                t.active ? 'Disattiva' : 'Attiva',
-                                t.active ? 'amber' : 'green'
-                            ) }}
-                            {# 13.1.4 Modifica #}
-                            <a href="javascript:void(0)" class="d-inline-block m_r_5p" data-bs-toggle="tooltip" data-bs-title="Modifica"
-                               onclick="docTypeEditOpen(this)"
-                               data-id="{{ t.id }}" data-action="{{ path('agency_document_types', {edit: t.id}) }}" data-value="{{ t.value }}"
-                               data-mortgage="{{ t.mortgage ? 1 : 0 }}">
-                                <img src="{{ asset(PATH_GRAPHICS ~ 'icons/edit.png') }}" class="icon_action icon_amber" alt="Modifica">
-                            </a>
-                            {# 13.1.5 Elimina solo se mai utilizzato #}
-                            {% if used %}
-                                {{ ico.disabled('delete-grey', 'Già utilizzato in una pratica: puoi solo disattivarlo') }}
-                            {% else %}
-                                {{ ico.action("javascript:docTypeDelete('" ~ path('agency_document_type_delete', {id: t.id}) ~ "')", 'delete', 'Elimina', 'red') }}
-                            {% endif %}
-                          {% else %}
-                            <span class="op_07">-</span>
-                          {% endif %}
-                        </td>
-                    </tr>
-                {% else %}
-                    <tr><td colspan="5" class="op_07 text-center">Nessun tipo di documento trovato.</td></tr>
-                {% endfor %}
-                </tbody>
-            </table>
+            <div class="card">
+                <div class="card-header">
+                    <h5>Tipologie documento <span class="badge bg-secondary">{{ records.totalItemCount }}</span></h5>
+                </div>
+                <div class="card-body p-0">
+                    <table class="table table-hover align-middle m_b_none v_a_m">
+                        <thead>
+                            <tr class="tr_filter">
+                                <td></td>
+                                <td></td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-1">
+                                        {{ ico.action(path('remove_filter', {route: 'agency_document_types'}), 'close', 'Escludi filtro', 'red') }}
+                                        <input form="docTypeFilter" name="f_value" value="{{ filters.value }}" class="form-control form-control-sm">
+                                    </div>
+                                </td>
+                                <td></td>
+                                <td class="txt_a_c text-nowrap">
+                                    <button form="docTypeFilter" type="submit" class="btn p-0 border-0 bg-transparent" data-bs-toggle="tooltip" data-bs-title="Filtra">
+                                        <img src="{{ asset(PATH_GRAPHICS ~ 'icons/search.png') }}" class="icon_action icon_green" alt="Filtra">
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th class="td_w_100p txt_a_c">Stato</th>
+                                <th class="td_w_50p txt_a_c">Priorità</th>
+                                <th>{{ ico.sort('Valore', 't.value') }}</th>
+                                <th class="td_w_100p txt_a_c">Mutuo</th>
+                                <th class="td_w_120p txt_a_c">Azioni</th>
+                            </tr>
+                        </thead>
+                        <tbody id="docTypeRows"
+                               data-sortable="{{ sortable ? 1 : 0 }}"
+                               data-offset="{{ priorityOffset }}"
+                               data-reorder-url="{{ path('agency_document_type_reorder') }}"
+                               data-reorder-token="{{ csrf_token('docTypeReorder') }}">
+                        {% for t in records %}
+                            {% set used = t.id in usedTypeIds %}
+                            <tr class="doc-type-row"{% if sortable %} draggable="true"{% endif %} data-type-id="{{ t.id }}">
+                                <td class="txt_a_c">
+                                    <img src="{{ asset(PATH_GRAPHICS ~ 'icons/' ~ (t.active ? 'circle_green' : 'circle_red') ~ '.png') }}"
+                                         class="icon_status" alt="{{ t.active ? 'Attivo' : 'Disattivo' }}"
+                                         data-bs-toggle="tooltip" data-bs-title="{{ t.active ? 'Attivo' : 'Disattivo' }}">
+                                </td>
+                                <td class="txt_a_c">
+                                    {% if sortable %}<span class="drag-handle op_07" title="Trascina per riordinare" style="cursor:grab;">⠿</span>{% endif %}
+                                    <span class="doc-type-priority m_l_5p">{{ t.priority + 1 }}</span>
+                                </td>
+                                <td>{{ t.value }}</td>
+                                <td class="txt_a_c">
+                                    <img src="{{ asset(PATH_GRAPHICS ~ 'icons/' ~ (t.mortgage ? 'circle_green' : 'circle_grey') ~ '.png') }}"
+                                         class="icon_status" alt="{{ t.mortgage ? 'Sì' : 'No' }}"
+                                         data-bs-toggle="tooltip" data-bs-title="{{ t.mortgage ? 'Solo pratiche con mutuo' : 'Tutte le pratiche' }}">
+                                </td>
+                                <td class="txt_a_c text-nowrap">
+                                  {% if is_granted('edit', 'configurations') %}
+                                    {# 13.1.2 Attiva/disattiva #}
+                                    {{ ico.action(
+                                        "javascript:docTypeToggleAsk('" ~ path('agency_document_type_toggle', {id: t.id}) ~ "', '" ~ (t.active ? 'disattiverai' : 'attiverai') ~ " il tipo di documento " ~ t.value|e('js') ~ "')",
+                                        'exchange',
+                                        t.active ? 'Disattiva' : 'Attiva',
+                                        t.active ? 'amber' : 'green'
+                                    ) }}
+                                    {# 13.1.4 Modifica #}
+                                    <a href="javascript:void(0)" class="d-inline-block m_r_5p" data-bs-toggle="tooltip" data-bs-title="Modifica"
+                                       onclick="docTypeEditOpen(this)"
+                                       data-id="{{ t.id }}" data-action="{{ path('agency_document_types', {edit: t.id}) }}" data-value="{{ t.value }}"
+                                       data-mortgage="{{ t.mortgage ? 1 : 0 }}">
+                                        <img src="{{ asset(PATH_GRAPHICS ~ 'icons/edit.png') }}" class="icon_action icon_amber" alt="Modifica">
+                                    </a>
+                                    {# 13.1.5 Elimina solo se mai utilizzato #}
+                                    {% if used %}
+                                        {{ ico.disabled('delete-grey', 'Già utilizzato in una pratica: puoi solo disattivarlo') }}
+                                    {% else %}
+                                        {{ ico.action("javascript:docTypeDelete('" ~ path('agency_document_type_delete', {id: t.id}) ~ "')", 'delete', 'Elimina', 'red') }}
+                                    {% endif %}
+                                  {% else %}
+                                    <span class="op_07">-</span>
+                                  {% endif %}
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr><td colspan="5" class="op_07 text-center">Nessun tipo di documento trovato.</td></tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
             {% include 'components/table/paginator.html.twig' with {records: records} only %}
         </div>
     </section>

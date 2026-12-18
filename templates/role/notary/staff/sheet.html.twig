@@ -30,78 +30,85 @@
                 </li>
             </ul>
 
-            <div class="tab-content border border-top-0 p-3 bg-white">
+            <div class="tab-content rpg_tab_cards">
 
                 {# ===== TAB 1: COLLABORATORE ===== #}
                 <div class="tab-pane fade show active" id="tab-collaboratore">
-                    <div class="d-flex justify-content-between align-items-center mb-2" style="min-height:46px">
-                        <h5 class="m_b_none">Dati del collaboratore</h5>
-                        <a href="javascript:notaryStaffEditShow()" class="button button-3d button-mini button-amber m_none">Modifica</a>
+                    <div class="card">
+                        <div class="card-header">
+                            <h5>Dati del collaboratore</h5>
+                            {{ ico.action('javascript:notaryStaffEditShow()', 'edit', 'Modifica', 'amber') }}
+                        </div>
+                        <div class="card-body py-2">
+                            <table class="table table-borderless table-hover align-middle m_b_none v_a_m">
+                                <tr><th style="width:25%">Nome</th><td>{{ member.name ?: '-' }}</td></tr>
+                                <tr><th>Cognome</th><td>{{ member.surname ?: '-' }}</td></tr>
+                                <tr><th>E-mail</th><td>{{ member.email }}</td></tr>
+                                <tr>
+                                    <th>Stato</th>
+                                    <td>
+                                        <img src="{{ asset(PATH_GRAPHICS ~ 'icons/' ~ (member.active ? 'circle_green' : 'circle_red') ~ '.png') }}" class="icon_status" alt="">
+                                        {{ member.active ? 'Attivo' : 'Sospeso' }}
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
                     </div>
-                    <table class="table align-middle m_b_none v_a_m">
-                        <tr><th style="width:25%">Nome</th><td>{{ member.name ?: '-' }}</td></tr>
-                        <tr><th>Cognome</th><td>{{ member.surname ?: '-' }}</td></tr>
-                        <tr><th>E-mail</th><td>{{ member.email }}</td></tr>
-                        <tr>
-                            <th>Stato</th>
-                            <td>
-                                <img src="{{ asset(PATH_GRAPHICS ~ 'icons/' ~ (member.active ? 'circle_green' : 'circle_red') ~ '.png') }}" class="icon_status" alt="">
-                                {{ member.active ? 'Attivo' : 'Sospeso' }}
-                            </td>
-                        </tr>
-                    </table>
                 </div>
 
                 {# ===== TAB 2: PRATICHE ASSEGNATE =====
                    Le pratiche del notaio assegnate al collaboratore: le vede e le lavora nell'area notaio.
                    Si aggiungono dal modale "Assegna pratica", si tolgono dalla riga. #}
                 <div class="tab-pane fade" id="tab-pratiche">
-                    <div class="d-flex justify-content-between align-items-center mb-2" style="min-height:46px">
-                        <h5 class="m_b_none">Pratiche assegnate</h5>
-                        <a href="javascript:practiceAssignOpen()" class="button button-3d button-mini button-green m_none">Assegna pratica</a>
-                    </div>
-
-                    <table id="assignedTable" class="table table-hover table-bordered align-middle m_b_none v_a_m">
-                        <thead>
-                            {# Filtro lato JS sulle colonne (le pratiche assegnate sono tutte in pagina) #}
-                            <tr class="tr_filter">
-                                <td></td>
-                                {% for col in 1..5 %}
-                                    <td><input type="text" class="form-control form-control-sm" data-col="{{ col }}" onkeyup="assignedFilter()" autocomplete="off"></td>
+                    <div class="card">
+                        <div class="card-header">
+                            <h5>Pratiche assegnate</h5>
+                            {{ ico.action('javascript:practiceAssignOpen()', 'add', 'Assegna pratica', 'green') }}
+                        </div>
+                        <div class="card-body p-0">
+                            <table id="assignedTable" class="table table-hover align-middle m_b_none v_a_m">
+                                <thead>
+                                    {# Filtro lato JS sulle colonne (le pratiche assegnate sono tutte in pagina) #}
+                                    <tr class="tr_filter">
+                                        <td></td>
+                                        {% for col in 1..5 %}
+                                            <td><input type="text" class="form-control form-control-sm" data-col="{{ col }}" onkeyup="assignedFilter()" autocomplete="off"></td>
+                                        {% endfor %}
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <th class="td_w_70p txt_a_c">Stato</th>
+                                        <th class="td_w_200p">Codice</th>
+                                        <th class="td_w_200p">Agenzia</th>
+                                        <th>Acquirente</th>
+                                        <th>Venditore</th>
+                                        <th>Indirizzo</th>
+                                        <th class="td_w_70p txt_a_c">Azioni</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                {% for p in practices %}
+                                    <tr>
+                                        <td class="txt_a_c">{{ practiceStatus.dot(p.status, p.statusLabel) }}</td>
+                                        <td><a href="{{ path('notary_practice_sheet', {id: p.id}) }}"><strong>{{ p.number }}</strong></a></td>
+                                        <td>{{ p.company.name }}</td>
+                                        <td>{{ p.buyer ? p.buyer.fullName : '-' }}</td>
+                                        <td>{{ p.seller ? p.seller.fullName : '-' }}</td>
+                                        <td>{{ p.address ?: '-' }}</td>
+                                        <td class="txt_a_c">
+                                            {{ ico.action(
+                                                "javascript:practiceUnassignConfirm('" ~ path('notary_staff_practice_unassign', {id: member.id, pid: p.id}) ~ "', '" ~ csrf_token('notaryStaffPracticeUnassign') ~ "', 'toglierai la pratica " ~ p.number|e('js') ~ " a " ~ member.fullName|e('js') ~ "')",
+                                                'delete', 'Togli la pratica', 'red'
+                                            ) }}
+                                        </td>
+                                    </tr>
+                                {% else %}
+                                    <tr><td colspan="7" class="op_07 text-center">Nessuna pratica assegnata: usa "Assegna pratica".</td></tr>
                                 {% endfor %}
-                                <td></td>
-                            </tr>
-                            <tr>
-                                <th class="td_w_70p txt_a_c">Stato</th>
-                                <th class="td_w_200p">Codice</th>
-                                <th class="td_w_200p">Agenzia</th>
-                                <th>Acquirente</th>
-                                <th>Venditore</th>
-                                <th>Indirizzo</th>
-                                <th class="td_w_70p txt_a_c">Azioni</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                        {% for p in practices %}
-                            <tr>
-                                <td class="txt_a_c">{{ practiceStatus.dot(p.status, p.statusLabel) }}</td>
-                                <td><a href="{{ path('notary_practice_sheet', {id: p.id}) }}"><strong>{{ p.number }}</strong></a></td>
-                                <td>{{ p.company.name }}</td>
-                                <td>{{ p.buyer ? p.buyer.fullName : '-' }}</td>
-                                <td>{{ p.seller ? p.seller.fullName : '-' }}</td>
-                                <td>{{ p.address ?: '-' }}</td>
-                                <td class="txt_a_c">
-                                    {{ ico.action(
-                                        "javascript:practiceUnassignConfirm('" ~ path('notary_staff_practice_unassign', {id: member.id, pid: p.id}) ~ "', '" ~ csrf_token('notaryStaffPracticeUnassign') ~ "', 'toglierai la pratica " ~ p.number|e('js') ~ " a " ~ member.fullName|e('js') ~ "')",
-                                        'delete', 'Togli la pratica', 'red'
-                                    ) }}
-                                </td>
-                            </tr>
-                        {% else %}
-                            <tr><td colspan="7" class="op_07 text-center">Nessuna pratica assegnata: usa "Assegna pratica".</td></tr>
-                        {% endfor %}
-                        </tbody>
-                    </table>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

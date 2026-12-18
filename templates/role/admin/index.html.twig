@@ -30,25 +30,39 @@
                 </li>
             </ul>
 
-            <div class="tab-content border border-top-0 p-3 bg-white">
+            {# Ogni scheda è una card: la card e il titolo stanno qui, il corpo (tabella o messaggio
+               "nessun elemento") lo rendono i partial. #}
+            <div class="tab-content rpg_tab_cards">
                 {# 6.1.1 Nuove richieste in arrivo #}
                 <div class="tab-pane fade show active" id="tab-richieste">
-                    {% include 'role/admin/_requests_table.html.twig' with {rows: newRequests, mode: 'pending'} only %}
+                    <div class="card">
+                        <div class="card-header"><h5>Nuove richieste in arrivo</h5></div>
+                        {% include 'role/admin/_requests_table.html.twig' with {rows: newRequests, mode: 'pending'} only %}
+                    </div>
                 </div>
 
                 {# 6.1.2 Demo in scadenza #}
                 <div class="tab-pane fade" id="tab-demo">
-                    {% include 'role/admin/_expiring_table.html.twig' with {'rows': expiringDemos} %}
+                    <div class="card">
+                        <div class="card-header"><h5>Demo in scadenza</h5></div>
+                        {% include 'role/admin/_expiring_table.html.twig' with {'rows': expiringDemos} %}
+                    </div>
                 </div>
 
                 {# 6.1.3 Licenze in scadenza #}
                 <div class="tab-pane fade" id="tab-licenze">
-                    {% include 'role/admin/_expiring_table.html.twig' with {'rows': expiringLicenses} %}
+                    <div class="card">
+                        <div class="card-header"><h5>Licenze in scadenza</h5></div>
+                        {% include 'role/admin/_expiring_table.html.twig' with {'rows': expiringLicenses} %}
+                    </div>
                 </div>
 
                 {# Archivio richieste scartate #}
                 <div class="tab-pane fade" id="tab-scartate">
-                    {% include 'role/admin/_requests_table.html.twig' with {rows: rejectedRequests, mode: 'rejected'} only %}
+                    <div class="card">
+                        <div class="card-header"><h5>Richieste scartate</h5></div>
+                        {% include 'role/admin/_requests_table.html.twig' with {rows: rejectedRequests, mode: 'rejected'} only %}
+                    </div>
                 </div>
             </div>
         </div>

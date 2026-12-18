@@ -35,113 +35,128 @@
                 </li>
             </ul>
 
-            <div class="tab-content p_t_20p">
+            <div class="tab-content rpg_tab_cards">
 
                 {# ===== 11.2.1 / 11.2.2 Anagrafica e dati fiscali ===== #}
                 <div class="tab-pane fade show active" id="tab-anagrafica">
-                    <h6 class="m_b_10p">Dati anagrafici</h6>
-                    <table class="table align-middle m_b_none v_a_m">
-                        <tr><th style="width:25%">Nome</th><td>{{ customer.name ?: '-' }}</td></tr>
-                        <tr><th>Cognome / Ragione sociale</th><td>{{ customer.surname }}</td></tr>
-                        <tr><th>Luogo di nascita</th><td>{{ customer.birthPlace ?: '-' }}</td></tr>
-                        <tr><th>Data di nascita</th><td>{{ customer.birthDate ? customer.birthDate|date('d/m/Y') : '-' }}</td></tr>
-                        <tr><th>Indirizzo</th><td>{{ customer.address ?: '-' }}</td></tr>
-                        <tr><th>Città</th><td>{{ customer.city ? (customer.zip ? customer.zip ~ ' ' : '') ~ customer.city : '-' }}</td></tr>
-                        <tr><th>E-mail</th><td>{{ customer.email ?: '-' }}</td></tr>
-                        <tr><th>Telefono</th><td>{{ customer.phone ?: '-' }}</td></tr>
-                    </table>
+                    <div class="card m_b_30p">
+                        <div class="card-header"><h5>Dati anagrafici</h5></div>
+                        <div class="card-body py-2">
+                            <table class="table table-borderless table-hover align-middle m_b_none v_a_m">
+                                <tr><th style="width:25%">Nome</th><td>{{ customer.name ?: '-' }}</td></tr>
+                                <tr><th>Cognome / Ragione sociale</th><td>{{ customer.surname }}</td></tr>
+                                <tr><th>Luogo di nascita</th><td>{{ customer.birthPlace ?: '-' }}</td></tr>
+                                <tr><th>Data di nascita</th><td>{{ customer.birthDate ? customer.birthDate|date('d/m/Y') : '-' }}</td></tr>
+                                <tr><th>Indirizzo</th><td>{{ customer.address ?: '-' }}</td></tr>
+                                <tr><th>Città</th><td>{{ customer.city ? (customer.zip ? customer.zip ~ ' ' : '') ~ customer.city : '-' }}</td></tr>
+                                <tr><th>E-mail</th><td>{{ customer.email ?: '-' }}</td></tr>
+                                <tr><th>Telefono</th><td>{{ customer.phone ?: '-' }}</td></tr>
+                            </table>
+                        </div>
+                    </div>
 
-                    <h6 class="p_t_20p m_b_10p">Dati fiscali</h6>
-                    <table class="table align-middle m_b_none v_a_m">
-                        <tr><th style="width:25%">Codice fiscale</th><td>{{ customer.fiscalCode ?: '-' }}</td></tr>
-                        <tr><th>Partita IVA</th><td>{{ customer.vatNumber ?: '-' }}</td></tr>
-                        <tr><th>PEC</th><td>{{ customer.pec ?: '-' }}</td></tr>
-                        <tr><th>Codice SDI</th><td>{{ customer.sdi ?: '-' }}</td></tr>
-                        <tr><th>Note</th><td>{{ customer.notes ? customer.notes|nl2br : '-' }}</td></tr>
-                    </table>
+                    <div class="card">
+                        <div class="card-header"><h5>Dati fiscali</h5></div>
+                        <div class="card-body py-2">
+                            <table class="table table-borderless table-hover align-middle m_b_none v_a_m">
+                                <tr><th style="width:25%">Codice fiscale</th><td>{{ customer.fiscalCode ?: '-' }}</td></tr>
+                                <tr><th>Partita IVA</th><td>{{ customer.vatNumber ?: '-' }}</td></tr>
+                                <tr><th>PEC</th><td>{{ customer.pec ?: '-' }}</td></tr>
+                                <tr><th>Codice SDI</th><td>{{ customer.sdi ?: '-' }}</td></tr>
+                                <tr><th>Note</th><td>{{ customer.notes ? customer.notes|nl2br : '-' }}</td></tr>
+                            </table>
+                        </div>
+                    </div>
                 </div>
 
                 {# ===== 11.2.3 Elenco pratiche del cliente =====
                    Le pratiche di un cliente sono poche e già tutte in pagina: il filtro
                    lavora in JS sulle righe, senza ricaricare. #}
                 <div class="tab-pane fade" id="tab-pratiche">
-                    <table class="table table-hover table-bordered align-middle m_b_none v_a_m">
-                        <thead>
-                            {# Un filtro per campo: ogni input lavora sulla propria colonna
-                               tramite i data-* della riga (vedi JS in fondo alla pagina). #}
-                            <tr class="tr_filter">
-                                {# Stato: scelta multipla in modale (stesso componente dell'elenco pratiche). #}
-                                <td>
-                                    <input type="text" class="form-control form-control-sm cursor_p" id="filter_multi_value_1"
-                                           readonly onclick="filterMulti1()" autocomplete="off">
-                                    <input type="hidden" id="filter_multi_id_1" value="">
-                                </td>
-                                {# Data creazione: intervallo dal daterangepicker. #}
-                                <td>
-                                    <input type="text" class="form-control form-control-sm cursor_p" id="practiceFilterCreated" autocomplete="off" readonly>
-                                </td>
-                                <td>
-                                    <select class="form-select form-select-sm practice-filter" data-field="type">
-                                        <option value="">Tutte</option>
-                                        <option value="Con mutuo">Con mutuo</option>
-                                        <option value="Senza mutuo">Senza mutuo</option>
-                                    </select>
-                                </td>
-                                <td><input type="text" class="form-control form-control-sm practice-filter" data-field="seller" autocomplete="off"></td>
-                                <td><input type="text" class="form-control form-control-sm practice-filter" data-field="buyer" autocomplete="off"></td>
-                                <td><input type="text" class="form-control form-control-sm practice-filter" data-field="number" autocomplete="off"></td>
-                                <td><input type="text" class="form-control form-control-sm practice-filter" data-field="address" autocomplete="off"></td>
-                                <td class="txt_a_c text-nowrap">
-                                    <button type="button" class="btn p-0 border-0 bg-transparent" id="practiceFilterReset"
-                                            data-bs-toggle="tooltip" data-bs-title="Azzera filtri">
-                                        <img src="{{ asset(PATH_GRAPHICS ~ 'icons/close.png') }}" class="icon_action icon_red" alt="Azzera filtri">
-                                    </button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <th class="td_w_120p">Stato</th>
-                                <th class="td_w_120p">Data creazione</th>
-                                <th class="td_w_150p">Tipo</th>
-                                <th>Venditore</th>
-                                <th>Acquirente</th>
-                                <th class="td_w_150p">Codice</th>
-                                <th>Indirizzo</th>
-                                <th class="td_w_100p txt_a_c">Scheda</th>
-                            </tr>
-                        </thead>
-                        <tbody id="practiceRows">
-                        {% for p in practices %}
-                            <tr class="practice-row"
-                                data-status="{{ p.status }}"
-                                data-date-iso="{{ p.createdAt ? p.createdAt|date('Y-m-d') : '' }}"
-                                data-type="{{ p.typeLabel }}"
-                                data-seller="{{ p.seller ? p.seller.fullName : '' }}"
-                                data-buyer="{{ p.buyer ? p.buyer.fullName : '' }}"
-                                data-number="{{ p.number }}"
-                                data-address="{{ p.address }}">
-                                <td class="txt_a_c">{{ practiceStatus.dot(p.status, p.statusLabel) }}</td>
-                                <td>{{ p.createdAt ? p.createdAt|date('d/m/Y') : '-' }}</td>
-                                <td>{{ p.typeLabel }}</td>
-                                <td>
-                                    {{ p.seller ? p.seller.fullName : '-' }}
-                                    {% if p.seller and p.seller.id == customer.id %}<span class="rpg_color_dot bg-info" data-bs-toggle="tooltip" data-bs-title="Questo cliente"></span>{% endif %}
-                                </td>
-                                <td>
-                                    {{ p.buyer ? p.buyer.fullName : '-' }}
-                                    {% if p.buyer and p.buyer.id == customer.id %}<span class="rpg_color_dot bg-info" data-bs-toggle="tooltip" data-bs-title="Questo cliente"></span>{% endif %}
-                                </td>
-                                <td>{{ p.number }}</td>
-                                <td>{{ p.address ?: '-' }}</td>
-                                {# 11.2.3.8 Link alla scheda pratica (12.3). #}
-                                <td class="txt_a_c">{{ ico.action(path('agency_practice_sheet', {id: p.id}), 'sheet', 'Apri la scheda', 'pr') }}</td>
-                            </tr>
-                        {% else %}
-                            <tr><td colspan="8" class="op_07 text-center">Nessuna pratica collegata a questo cliente.</td></tr>
-                        {% endfor %}
-                        {# Mostrata dal JS quando il filtro non trova nulla. #}
-                        <tr id="practiceNoMatch" class="d-none"><td colspan="8" class="op_07 text-center">Nessuna pratica corrisponde al filtro.</td></tr>
-                        </tbody>
-                    </table>
+                    <div class="card">
+                        <div class="card-header">
+                            <h5>Pratiche <span class="badge bg-secondary">{{ practices|length }}</span></h5>
+                        </div>
+                        <div class="card-body p-0">
+                            <table class="table table-hover align-middle m_b_none v_a_m">
+                                <thead>
+                                    {# Un filtro per campo: ogni input lavora sulla propria colonna
+                                       tramite i data-* della riga (vedi JS in fondo alla pagina). #}
+                                    <tr class="tr_filter">
+                                        {# Stato: scelta multipla in modale (stesso componente dell'elenco pratiche). #}
+                                        <td>
+                                            <input type="text" class="form-control form-control-sm cursor_p" id="filter_multi_value_1"
+                                                   readonly onclick="filterMulti1()" autocomplete="off">
+                                            <input type="hidden" id="filter_multi_id_1" value="">
+                                        </td>
+                                        {# Data creazione: intervallo dal daterangepicker. #}
+                                        <td>
+                                            <input type="text" class="form-control form-control-sm cursor_p" id="practiceFilterCreated" autocomplete="off" readonly>
+                                        </td>
+                                        <td>
+                                            <select class="form-select form-select-sm practice-filter" data-field="type">
+                                                <option value="">Tutte</option>
+                                                <option value="Con mutuo">Con mutuo</option>
+                                                <option value="Senza mutuo">Senza mutuo</option>
+                                            </select>
+                                        </td>
+                                        <td><input type="text" class="form-control form-control-sm practice-filter" data-field="seller" autocomplete="off"></td>
+                                        <td><input type="text" class="form-control form-control-sm practice-filter" data-field="buyer" autocomplete="off"></td>
+                                        <td><input type="text" class="form-control form-control-sm practice-filter" data-field="number" autocomplete="off"></td>
+                                        <td><input type="text" class="form-control form-control-sm practice-filter" data-field="address" autocomplete="off"></td>
+                                        <td class="txt_a_c text-nowrap">
+                                            <button type="button" class="btn p-0 border-0 bg-transparent" id="practiceFilterReset"
+                                                    data-bs-toggle="tooltip" data-bs-title="Azzera filtri">
+                                                <img src="{{ asset(PATH_GRAPHICS ~ 'icons/close.png') }}" class="icon_action icon_red" alt="Azzera filtri">
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th class="td_w_120p">Stato</th>
+                                        <th class="td_w_120p">Data creazione</th>
+                                        <th class="td_w_150p">Tipo</th>
+                                        <th>Venditore</th>
+                                        <th>Acquirente</th>
+                                        <th class="td_w_150p">Codice</th>
+                                        <th>Indirizzo</th>
+                                        <th class="td_w_100p txt_a_c">Scheda</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="practiceRows">
+                                {% for p in practices %}
+                                    <tr class="practice-row"
+                                        data-status="{{ p.status }}"
+                                        data-date-iso="{{ p.createdAt ? p.createdAt|date('Y-m-d') : '' }}"
+                                        data-type="{{ p.typeLabel }}"
+                                        data-seller="{{ p.seller ? p.seller.fullName : '' }}"
+                                        data-buyer="{{ p.buyer ? p.buyer.fullName : '' }}"
+                                        data-number="{{ p.number }}"
+                                        data-address="{{ p.address }}">
+                                        <td class="txt_a_c">{{ practiceStatus.dot(p.status, p.statusLabel) }}</td>
+                                        <td>{{ p.createdAt ? p.createdAt|date('d/m/Y') : '-' }}</td>
+                                        <td>{{ p.typeLabel }}</td>
+                                        <td>
+                                            {{ p.seller ? p.seller.fullName : '-' }}
+                                            {% if p.seller and p.seller.id == customer.id %}<span class="rpg_color_dot bg-info" data-bs-toggle="tooltip" data-bs-title="Questo cliente"></span>{% endif %}
+                                        </td>
+                                        <td>
+                                            {{ p.buyer ? p.buyer.fullName : '-' }}
+                                            {% if p.buyer and p.buyer.id == customer.id %}<span class="rpg_color_dot bg-info" data-bs-toggle="tooltip" data-bs-title="Questo cliente"></span>{% endif %}
+                                        </td>
+                                        <td>{{ p.number }}</td>
+                                        <td>{{ p.address ?: '-' }}</td>
+                                        {# 11.2.3.8 Link alla scheda pratica (12.3). #}
+                                        <td class="txt_a_c">{{ ico.action(path('agency_practice_sheet', {id: p.id}), 'sheet', 'Apri la scheda', 'pr') }}</td>
+                                    </tr>
+                                {% else %}
+                                    <tr><td colspan="8" class="op_07 text-center">Nessuna pratica collegata a questo cliente.</td></tr>
+                                {% endfor %}
+                                {# Mostrata dal JS quando il filtro non trova nulla. #}
+                                <tr id="practiceNoMatch" class="d-none"><td colspan="8" class="op_07 text-center">Nessuna pratica corrisponde al filtro.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
                     {% if practices|length %}
                         <small class="op_07" id="practiceCount"></small>
                     {% endif %}

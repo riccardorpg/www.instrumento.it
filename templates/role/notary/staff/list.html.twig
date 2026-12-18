@@ -22,48 +22,53 @@
     <section class="content-wrap">
         <div class="container">
             {# Collaboratori del notaio: lavorano nell'area notaio le pratiche che gli assegna dalla scheda. #}
-            <table class="table table-hover table-bordered align-middle m_b_none v_a_m">
-                <thead>
-                    <tr>
-                        <th class="td_w_70p txt_a_c">Stato</th>
-                        <th>Cognome</th>
-                        <th>Nome</th>
-                        <th>E-mail</th>
-                        <th class="td_w_100p txt_a_c">Pratiche</th>
-                        <th class="td_w_150p txt_a_c">Azioni</th>
-                    </tr>
-                </thead>
-                <tbody>
-                {% for u in records %}
-                    {% set stateLabel = u.active ? 'Attivo' : 'Sospeso' %}
-                    <tr>
-                        <td class="txt_a_c">
-                            <img src="{{ asset(PATH_GRAPHICS ~ 'icons/' ~ (u.active ? 'circle_green' : 'circle_red') ~ '.png') }}"
-                                 class="icon_status" alt="{{ stateLabel }}" data-bs-toggle="tooltip" data-bs-title="{{ stateLabel }}">
-                        </td>
-                        <td>{{ u.surname ?: '-' }}</td>
-                        <td>{{ u.name ?: '-' }}</td>
-                        <td>{{ u.email }}</td>
-                        <td class="txt_a_c">
-                            <span data-bs-toggle="tooltip" data-bs-title="Pratiche assegnate">{{ assignedCounts[u.id]|default(0) }}</span>
-                        </td>
-                        <td class="txt_a_c text-nowrap">
-                            {{ ico.action(path('notary_staff_sheet', {id: u.id}), 'sheet', 'Scheda e pratiche assegnate', 'pr') }}
-                            {{ ico.action(
-                                "javascript:notaryStaffCredentialsConfirm('" ~ path('notary_staff_credentials', {id: u.id}) ~ "', '" ~ csrf_token('notaryStaffCredentials') ~ "', 'genererai nuove credenziali di accesso per " ~ u.email|e('js') ~ "')",
-                                'key', 'Invia credenziali', 'amber'
-                            ) }}
-                            {{ ico.action(
-                                "javascript:notaryStaffRemoveConfirm('" ~ path('notary_staff_remove', {id: u.id}) ~ "', '" ~ csrf_token('notaryStaffRemove') ~ "', 'toglierai " ~ u.fullName|e('js') ~ " dal tuo staff e dalle tue pratiche')",
-                                'delete', 'Togli dallo staff', 'red'
-                            ) }}
-                        </td>
-                    </tr>
-                {% else %}
-                    <tr><td colspan="6" class="op_07 text-center">Nessun collaboratore nel tuo staff.</td></tr>
-                {% endfor %}
-                </tbody>
-            </table>
+            <div class="card">
+                <div class="card-header"><h5>Staff</h5></div>
+                <div class="card-body p-0">
+                    <table class="table table-hover align-middle m_b_none v_a_m">
+                        <thead>
+                            <tr>
+                                <th class="td_w_70p txt_a_c">Stato</th>
+                                <th>Cognome</th>
+                                <th>Nome</th>
+                                <th>E-mail</th>
+                                <th class="td_w_100p txt_a_c">Pratiche</th>
+                                <th class="td_w_150p txt_a_c">Azioni</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        {% for u in records %}
+                            {% set stateLabel = u.active ? 'Attivo' : 'Sospeso' %}
+                            <tr>
+                                <td class="txt_a_c">
+                                    <img src="{{ asset(PATH_GRAPHICS ~ 'icons/' ~ (u.active ? 'circle_green' : 'circle_red') ~ '.png') }}"
+                                         class="icon_status" alt="{{ stateLabel }}" data-bs-toggle="tooltip" data-bs-title="{{ stateLabel }}">
+                                </td>
+                                <td>{{ u.surname ?: '-' }}</td>
+                                <td>{{ u.name ?: '-' }}</td>
+                                <td>{{ u.email }}</td>
+                                <td class="txt_a_c">
+                                    <span data-bs-toggle="tooltip" data-bs-title="Pratiche assegnate">{{ assignedCounts[u.id]|default(0) }}</span>
+                                </td>
+                                <td class="txt_a_c text-nowrap">
+                                    {{ ico.action(path('notary_staff_sheet', {id: u.id}), 'sheet', 'Scheda e pratiche assegnate', 'pr') }}
+                                    {{ ico.action(
+                                        "javascript:notaryStaffCredentialsConfirm('" ~ path('notary_staff_credentials', {id: u.id}) ~ "', '" ~ csrf_token('notaryStaffCredentials') ~ "', 'genererai nuove credenziali di accesso per " ~ u.email|e('js') ~ "')",
+                                        'key', 'Invia credenziali', 'amber'
+                                    ) }}
+                                    {{ ico.action(
+                                        "javascript:notaryStaffRemoveConfirm('" ~ path('notary_staff_remove', {id: u.id}) ~ "', '" ~ csrf_token('notaryStaffRemove') ~ "', 'toglierai " ~ u.fullName|e('js') ~ " dal tuo staff e dalle tue pratiche')",
+                                        'delete', 'Togli dallo staff', 'red'
+                                    ) }}
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr><td colspan="6" class="op_07 text-center">Nessun collaboratore nel tuo staff.</td></tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
     </section>
 {% endblock %}

@@ -12,9 +12,8 @@
                documenti caricati in attesa del suo controllo ===== #}
             {% set activeTab = app.session.get('notary_index_tab') == 'documenti' ? 'documenti' : 'avvisi' %}
             <div class="card">
+                <div class="card-header"><h5>Avvisi pratiche</h5></div>
                 <div class="card-body">
-                    <h6 class="m_b_10p">Avvisi pratiche</h6>
-
                     <ul class="nav nav-tabs canvas-alt-tabs tabs-tb m_b_10p" role="tablist">
                         <li class="nav-item">
                             <button type="button" class="nav-link tab_session{{ activeTab == 'avvisi' ? ' active' : '' }}" data-filter-tab="avvisi" data-bs-toggle="tab" data-bs-target="#desk-avvisi">

@@ -20,7 +20,7 @@
     <link rel="stylesheet" href="{{ asset('css/components/daterangepicker.css') }}">
     {# Tema scuro + classi dell'area privata (icone azione, card, tabelle, picker). #}
     <link rel="stylesheet" href="{{ asset('css/personal/themeOverride.css') }}">
-    {# Grafica dell'area interna allineata a EFT Immobiliare (palette, font, titolo, action bar). #}
+    {# Grafica dell'area interna (palette del sito pubblico, font, titolo, action bar, card). #}
     <link rel="stylesheet" href="{{ asset('css/personal/internal.css') }}">
 {% endblock %}
 
@@ -34,7 +34,7 @@
                 <div class="header-row">
                     <div class="side_header_profile d-none d-lg-block">
                         <a href="{% block home_path %}{{ path('login') }}{% endblock %}">
-                            {# Fondo blu notte: serve il marchio bianco su trasparente. #}
+                            {# Fondo nero: serve il marchio bianco su trasparente. #}
                             <img src="{{ asset(PATH_GRAPHICS ~ 'logos/logo1/white.png') }}" alt="Instrumento" class="img_profile">
                         </a>
                     </div>

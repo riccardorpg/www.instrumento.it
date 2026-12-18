@@ -37,10 +37,15 @@
                     <div class="alert alert-danger">{% for error in form.vars.errors %}{{ error.message }}{% if not loop.last %}<br>{% endif %}{% endfor %}</div>
                 {% endif %}
 
-                {% include 'role/agency/practice/_form_fields.html.twig' with {
-                    form: form, prefix: 'practiceNew', geoNumber: 1, geo: geo,
-                    quickCustomer: canAddCustomer, notaries: notaries
-                } only %}
+                <div class="card">
+                    <div class="card-header"><h5>Dati della pratica</h5></div>
+                    <div class="card-body">
+                        {% include 'role/agency/practice/_form_fields.html.twig' with {
+                            form: form, prefix: 'practiceNew', geoNumber: 1, geo: geo,
+                            quickCustomer: canAddCustomer, notaries: notaries
+                        } only %}
+                    </div>
+                </div>
 
                 {# Stessa disposizione dei modali: Annulla a sinistra, azione a destra. #}
                 <div class="d-flex justify-content-between align-items-center p_t_20p">

@@ -1,7 +1,8 @@
 /* ============================================================================
    AREA INTERNA — struttura nata da EFT Immobiliare (font Montserrat, page-title scuro,
    action bar chiara, pannello laterale), con la palette del sito pubblico e del logo:
-   primary #1d4ed8, secondary #60a5fa, contrasti #111111 e #000000.
+   primary #1d4ed8, secondary #60a5fa (anche fondo di pannello, titolo pagina e testate),
+   contrasti #111111 e #000000 per testi e voce attiva.
    Caricato SOLO da templates/role/base.html.twig, dopo themeOverride.css: il sito
    pubblico conserva la sua grafica.
    La palette passa dalle variabili --eb-brand* che themeOverride.css usa ovunque
@@ -34,8 +35,9 @@
     --eb-brand-light: #60a5fa;          /* secondary, e variante per il tema scuro */
     --rpg-accent: #60a5fa;              /* secondary: evidenze su fondo scuro */
     --rpg-accent-rgb: 96, 165, 250;
-    --rpg-ink: #111111;                 /* contrasto: pannello laterale, titolo pagina, testate */
+    --rpg-ink: #111111;                 /* contrasto: testi scuri, voce attiva del menu */
     --rpg-black: #000000;               /* contrasto forte */
+    --rpg-surface: #60a5fa;             /* fondi pieni: pannello laterale, titolo pagina, testate tabelle */
     --rpg-actionbar-bg: #f7f7f9;
     --rpg-actionbar-border: #e6e6e6;
     --rpg-card-header-bg: #f1f3f5;
@@ -65,9 +67,9 @@
     font-family: var(--cnvs-body-font) !important;
 }
 
-/* ----- Pannello laterale: nero, filo azzurro, logo in alto ----- */
+/* ----- Pannello laterale: azzurro, filo blu, logo in alto; voce attiva in #111 ----- */
 .side-header #header {
-    --cnvs-side-header-bg: var(--rpg-black);
+    --cnvs-side-header-bg: var(--rpg-surface);
     --cnvs-side-header-width: 280px;
     --cnvs-primary-menu-font-weight: 500;
     --cnvs-primary-menu-submenu-font-weight: 500;
@@ -75,17 +77,17 @@
     --cnvs-primary-menu-ls: .5px;
 }
 .side-header #header,
-.is-expanded-menu.side-header #header { border-color: var(--rpg-accent) !important; border-width: 2px !important; border-right-style: solid !important; }
-.side-header #header-wrap { border-bottom: 1px solid var(--rpg-accent); }
+.is-expanded-menu.side-header #header { border-color: var(--eb-brand) !important; border-width: 2px !important; border-right-style: solid !important; }
+.side-header #header-wrap { border-bottom: 1px solid rgba(255, 255, 255, .35); }
 /* Divider fra i gruppi del menu laterale (anche nei sottomenu): stesso margine ovunque. */
 .side-header #header .menu-item > hr { margin: .5rem 0 !important; }
 .side-header #header-trigger {
-    background: var(--rpg-black) !important;
+    background: var(--rpg-surface) !important;
     color: #fff;
-    border-color: var(--rpg-accent) !important;
+    border-color: var(--eb-brand) !important;
     z-index: 1060; /* sopra a ogni avviso in testa alla pagina */
 }
-.side-header #header-trigger:hover { color: var(--rpg-accent); }
+.side-header #header-trigger:hover { color: var(--rpg-ink); }
 
 .side_header_profile { width: 100%; text-align: center; padding: 10px 0 15px; border-bottom: 1px solid rgba(255, 255, 255, .15); margin-bottom: 10px; }
 .side_header_profile .img_profile { display: block; width: 100%; max-width: 200px; height: auto; margin: 15px auto 10px; }
@@ -97,12 +99,12 @@
 .side-header .menu-container .menu-item .menu-link:hover,
 .side-header .menu-container .menu-item .menu-link:hover > div,
 .side-header .menu-container .menu-item.current > .menu-link,
-.side-header .menu-container .menu-item.current > .menu-link > div { color: var(--rpg-accent) !important; }
+.side-header .menu-container .menu-item.current > .menu-link > div { color: var(--rpg-ink) !important; }
 .side-header button.sub-menu-trigger { color: #fff !important; }
 .side-header .cnvs-hamburger .cnvs-hamburger-inner,
 .side-header .cnvs-hamburger .cnvs-hamburger-inner::after,
 .side-header .cnvs-hamburger .cnvs-hamburger-inner::before { background: #fff; }
-.side-header .primary-menu-trigger { border: 1px solid var(--rpg-accent) !important; }
+.side-header .primary-menu-trigger { border: 1px solid #fff !important; }
 .is-expanded-menu.side-header .primary-menu::after { display: none; }
 .is-expanded-menu.side-header .menu-item:not(:first-child) { margin: 0 !important; }
 .is-expanded-menu.side-header .menu-link { padding: 6px 0 !important; }
@@ -115,9 +117,9 @@
     .side-header .menu-container { margin-bottom: 20px; }
 }
 
-/* ----- Titolo pagina: fondo #111, titolo bianco, breadcrumb con la voce corrente in azzurro ----- */
+/* ----- Titolo pagina: fondo azzurro, titolo bianco, breadcrumb con la voce corrente in #111 ----- */
 .internal-area .page-title {
-    background-color: var(--rpg-ink) !important;
+    background-color: var(--rpg-surface) !important;
     border-bottom: none;
     padding: 30px 0;
     --cnvs-page-title-padding: 0;
@@ -127,8 +129,8 @@
 .internal-area .page-title .breadcrumb-item,
 .internal-area .page-title .breadcrumb-item::before,
 .internal-area .page-title .breadcrumb a { color: rgba(255, 255, 255, .85) !important; }
-.internal-area .page-title .breadcrumb a:hover { color: var(--rpg-accent) !important; }
-.internal-area .page-title .breadcrumb-item.active { color: var(--rpg-accent) !important; }
+.internal-area .page-title .breadcrumb a:hover { color: var(--rpg-ink) !important; }
+.internal-area .page-title .breadcrumb-item.active { color: var(--rpg-ink) !important; font-weight: 500; }
 
 /* ----- Action bar: chiara, voci maiuscole #111 con icona, blu al passaggio ----- */
 #actionBar { background-color: var(--rpg-actionbar-bg) !important; border-bottom: 1px solid var(--rpg-actionbar-border); padding: 8px 0; }
@@ -171,9 +173,9 @@
 #actionBar .navbar-toggler:hover { background-color: var(--eb-brand-dark) !important; }
 
 /* custom.css definisce bg_pr in arancio (eredità del tema): nell'area interna è il blu del brand;
-   la testata del pannello laterale resta nera come il pannello. */
+   la testata del pannello laterale ha il fondo azzurro del pannello. */
 .internal-area .bg_pr { background-color: var(--eb-brand) !important; }
-.internal-area #header-wrap { background-color: var(--rpg-black) !important; }
+.internal-area #header-wrap { background-color: var(--rpg-surface) !important; }
 
 /* ----- Contenuto: margine sopra e sotto di 3rem invece dei 5rem di Canvas ----- */
 .internal-area .content-wrap { --cnvs-content-padding: 3rem; }
@@ -223,8 +225,8 @@
 /* Dentro le schede a tab le card bastano: la cornice della tab-content si toglie. */
 .internal-area .tab-content.rpg_tab_cards { border: 0 !important; padding: 1.5rem 0 0 !important; background: transparent !important; }
 
-/* ----- Tabelle: testata #111, riga evidenziata in azzurro al passaggio ----- */
-.internal-area table.table thead th { background-color: var(--rpg-ink) !important; color: #fff !important; box-shadow: none !important; vertical-align: middle; }
+/* ----- Tabelle: testata azzurra, riga evidenziata in azzurro chiaro al passaggio ----- */
+.internal-area table.table thead th { background-color: var(--rpg-surface) !important; color: #fff !important; box-shadow: none !important; vertical-align: middle; }
 .internal-area .table-hover > tbody > tr:hover > * { background-color: rgba(var(--rpg-accent-rgb), .12) !important; }
 /* Riga-pannello a tendina (allegati del documento): niente evidenza al passaggio. */
 .internal-area .table-hover > tbody > tr:hover > td.p-0.border-0 { background-color: transparent !important; }
@@ -246,7 +248,7 @@
 .internal-area .content-wrap a:not(.button):not(.btn):not(.nav-link):hover { color: var(--eb-brand-dark); }
 .internal-area .icon_pr { border-color: var(--eb-brand) !important; }
 .internal-area #gotoTop { background-color: var(--eb-brand); }
-.internal-area #gotoTop:hover { background-color: var(--rpg-ink) !important; }
+.internal-area #gotoTop:hover { background-color: var(--eb-brand-dark) !important; }
 .internal-area .datepicker table tr td.active,
 .internal-area .datepicker table tr td.active:hover { background: var(--eb-brand) !important; }
 

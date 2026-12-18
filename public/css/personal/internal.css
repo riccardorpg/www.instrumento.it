@@ -67,10 +67,15 @@
     font-family: var(--cnvs-body-font) !important;
 }
 
-/* ----- Pannello laterale: azzurro, filo blu, logo in alto; voce attiva in #111 ----- */
+/* ----- Pannello laterale: sempre aperto da 992px in su (niente open-header), largo 220px;
+   azzurro, filo blu, logo in alto; voce attiva in #111 ----- */
+/* La larghezza sta sul body: serve anche al margine di #wrapper, non solo a #header. */
+.side-header {
+    --cnvs-side-header-width: 220px;
+    --cnvs-side-header-padding-gutters: 20px;
+}
 .side-header #header {
     --cnvs-side-header-bg: var(--rpg-surface);
-    --cnvs-side-header-width: 280px;
     --cnvs-primary-menu-font-weight: 500;
     --cnvs-primary-menu-submenu-font-weight: 500;
     --cnvs-primary-menu-submenu-hover-font-weight: 500;
@@ -81,21 +86,14 @@
 .side-header #header-wrap { border-bottom: 1px solid rgba(255, 255, 255, .35); }
 /* Divider fra i gruppi del menu laterale (anche nei sottomenu): stesso margine ovunque. */
 .side-header #header .menu-item > hr { margin: .5rem 0 !important; }
-.side-header #header-trigger {
-    background: var(--rpg-surface) !important;
-    color: #fff;
-    border-color: var(--eb-brand) !important;
-    z-index: 1060; /* sopra a ogni avviso in testa alla pagina */
-}
-.side-header #header-trigger:hover { color: var(--rpg-ink); }
 
-.side_header_profile { width: 100%; text-align: center; padding: 10px 0 15px; border-bottom: 1px solid rgba(255, 255, 255, .15); margin-bottom: 10px; }
-.side_header_profile .img_profile { display: block; width: 100%; max-width: 200px; height: auto; margin: 15px auto 10px; }
+.side_header_profile { width: 100%; text-align: center; padding: 6px 0 10px; border-bottom: 1px solid rgba(255, 255, 255, .15); margin-bottom: 10px; }
+.side_header_profile .img_profile { display: block; width: 100%; max-width: 150px; height: auto; margin: 12px auto 6px; }
 
 .side-header .menu-container .menu-item .menu-link,
-.side-header .menu-container .menu-item .menu-link > div { color: #fff !important; font-size: 14px; font-weight: 500 !important; text-transform: uppercase; }
+.side-header .menu-container .menu-item .menu-link > div { color: #fff !important; font-size: 12px; font-weight: 500 !important; text-transform: uppercase; letter-spacing: .3px; }
 .side-header .menu-container .menu-item .sub-menu-container .menu-link,
-.side-header .menu-container .menu-item .sub-menu-container .menu-link > div { font-size: 12px; }
+.side-header .menu-container .menu-item .sub-menu-container .menu-link > div { font-size: 11px; }
 .side-header .menu-container .menu-item .menu-link:hover,
 .side-header .menu-container .menu-item .menu-link:hover > div,
 .side-header .menu-container .menu-item.current > .menu-link,
@@ -107,13 +105,12 @@
 .side-header .primary-menu-trigger { border: 1px solid #fff !important; }
 .is-expanded-menu.side-header .primary-menu::after { display: none; }
 .is-expanded-menu.side-header .menu-item:not(:first-child) { margin: 0 !important; }
-.is-expanded-menu.side-header .menu-link { padding: 6px 0 !important; }
-.is-expanded-menu.side-header .sub-menu-container .menu-link { padding: 4px 0 !important; }
-.is-expanded-menu.side-header .sub-menu-container { background: transparent !important; border: none !important; padding-left: 15px !important; }
+.is-expanded-menu.side-header .menu-link { padding: 5px 0 !important; }
+.is-expanded-menu.side-header .sub-menu-container .menu-link { padding: 3px 0 !important; }
+.is-expanded-menu.side-header .sub-menu-container { background: transparent !important; border: none !important; padding-left: 12px !important; }
 
 /* Sotto 992px il pannello laterale non c'è: il menu si apre con l'hamburger dell'header. */
 @media (max-width: 991px) {
-    .side-header #header-trigger { display: none; }
     .side-header .menu-container { margin-bottom: 20px; }
 }
 

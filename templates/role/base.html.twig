@@ -8,7 +8,8 @@
    =========================================================================== #}
 {% extends 'base.html.twig' %}
 
-{% block body_class %}internal-area side-header open-header close-header-on-scroll{% endblock %}
+{# Pannello laterale sempre visibile da 992px in su (side-header senza open-header). #}
+{% block body_class %}internal-area side-header{% endblock %}
 
 {% block preloader %}{% include 'components/preloader.html.twig' %}{% endblock %}
 
@@ -25,9 +26,7 @@
 {% endblock %}
 
 {% block header %}
-    {# Pannello laterale a scomparsa come EFT Immobiliare: logo in alto, menu sotto. #}
-    <div id="header-trigger"><i class="bi-list"></i><i class="bi-x-lg"></i></div>
-
+    {# Pannello laterale sempre aperto: logo in alto, menu sotto (sotto 992px menu a hamburger). #}
     <header id="header" class="dark">
         <div id="header-wrap" class="bg_pr">
             <div class="container">

@@ -37,7 +37,7 @@
     --rpg-accent-rgb: 96, 165, 250;
     --rpg-ink: #111111;                 /* contrasto: testi scuri, voce attiva del menu */
     --rpg-black: #000000;               /* contrasto forte */
-    --rpg-surface: #60a5fa;             /* fondo pieno azzurro: action bar */
+    --rpg-surface: #60a5fa;             /* fondo pieno azzurro: pulsante "Elenco azioni" da telefono */
     --rpg-side-bg: #1d4ed8;             /* pannello laterale: blu scuro, ci sta il logo bianco (marchio azzurro) */
     --rpg-side-active: #bfdbfe;         /* voce attiva / al passaggio nel pannello laterale */
     --rpg-page-bg: #f3f4f6;             /* fondo del contenuto, su cui stanno le card bianche */
@@ -140,12 +140,13 @@
 .internal-area .page-title .breadcrumb a:hover { color: var(--eb-brand) !important; }
 .internal-area .page-title .breadcrumb-item.active { color: var(--eb-brand) !important; font-weight: 500; }
 
-/* ----- Action bar: azzurra, voci maiuscole #111 con icona, bianche al passaggio ----- */
-#actionBar { background-color: var(--rpg-surface) !important; border-bottom: 0; padding: 4px 0; }
+/* ----- Action bar: blu come il pannello laterale, voci maiuscole bianche con icona,
+   azzurro chiaro al passaggio ----- */
+#actionBar { background-color: var(--rpg-side-bg) !important; border-bottom: 0; padding: 4px 0; }
 @media (min-width: 768px) { #actionBar { min-height: 42px; } }
 #actionBar .nav-link {
     padding: 6px 14px;
-    color: var(--rpg-ink) !important;
+    color: #fff !important;
     font-size: 13px;
     text-transform: uppercase;
     letter-spacing: .5px;
@@ -162,14 +163,14 @@
 }
 #actionBar .nav-link i { margin: 0; line-height: 1; display: inline-flex; }
 #actionBar .navbar-nav { align-items: center; }
-/* Al passaggio solo il colore bianco, niente ombreggiatura: custom.css dà a tutti i nav-link delle
+/* Al passaggio solo il colore azzurro chiaro, niente ombreggiatura: custom.css dà a tutti i nav-link delle
    navbar uno sfondo scuro in hover. */
 #actionBar .nav-link:hover,
 #actionBar .nav-link:focus,
-#actionBar ul.navbar-nav li.nav-item a.nav-link:hover { color: #fff !important; background-color: transparent !important; box-shadow: none !important; }
-/* Telefono: "Elenco azioni" è un pulsante blu con testo bianco. */
+#actionBar ul.navbar-nav li.nav-item a.nav-link:hover { color: var(--rpg-side-active) !important; background-color: transparent !important; box-shadow: none !important; }
+/* Telefono: "Elenco azioni" è un pulsante azzurro con testo bianco (sulla barra blu). */
 #actionBar .navbar-toggler {
-    background-color: var(--eb-brand) !important;
+    background-color: var(--rpg-surface) !important;
     border: none;
     border-radius: 4px;
     padding: 8px 36px;

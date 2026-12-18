@@ -1,4 +1,5 @@
 {% extends 'role/agency/layout.html.twig' %}
+{% import 'components/action_icons.html.twig' as ico %}
 
 {# 7.1.9 Anagrafica della propria agenzia: i dati stanno su Company (DB master).
    Codice cliente, licenza, quota e stato li gestisce l'amministrazione: qui si leggono. #}
@@ -34,10 +35,10 @@
                         <div class="col-lg-9">
                             {# ===== 7.1.9.1 Dati anagrafici ===== #}
                             <div class="card m_b_30p">
-                                <div class="card-header bg-white d-flex justify-content-between align-items-center" style="min-height:46px">
+                                <div class="card-header bg-light d-flex justify-content-between align-items-center" style="min-height:46px">
                                     <h5 class="m_b_none">Dati anagrafici</h5>
                                     {% if canEdit %}
-                                        <a href="javascript:companyProfileOpen()" class="button button-3d button-mini button-amber m_none">Modifica</a>
+                                        {{ ico.action('javascript:companyProfileOpen()', 'edit', 'Modifica', 'amber') }}
                                     {% endif %}
                                 </div>
                                 <div class="card-body py-2">
@@ -63,10 +64,10 @@
 
                             {# ===== 7.1.9.1 Dati fiscali ===== #}
                             <div class="card">
-                                <div class="card-header bg-white d-flex justify-content-between align-items-center" style="min-height:46px">
+                                <div class="card-header bg-light d-flex justify-content-between align-items-center" style="min-height:46px">
                                     <h5 class="m_b_none">Dati fiscali</h5>
                                     {% if canEdit %}
-                                        <a href="javascript:companyTaxOpen()" class="button button-3d button-mini button-amber m_none">Modifica</a>
+                                        {{ ico.action('javascript:companyTaxOpen()', 'edit', 'Modifica', 'amber') }}
                                     {% endif %}
                                 </div>
                                 <div class="card-body py-2">
@@ -83,10 +84,10 @@
                         {# ===== 7.1.9.8 Logo ===== #}
                         <div class="col-lg-3">
                             <div class="card">
-                                <div class="card-header bg-white d-flex justify-content-between align-items-center" style="min-height:46px">
+                                <div class="card-header bg-light d-flex justify-content-between align-items-center" style="min-height:46px">
                                     <h5 class="m_b_none">Logo</h5>
                                     {% if canEdit %}
-                                        <a href="javascript:companyLogoShow()" class="button button-3d button-mini button-amber m_none">Modifica</a>
+                                        {{ ico.action('javascript:companyLogoShow()', 'edit', 'Modifica', 'amber') }}
                                     {% endif %}
                                 </div>
                                 <div class="card-body txt_a_c">

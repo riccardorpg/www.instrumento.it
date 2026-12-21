@@ -174,17 +174,14 @@
                             <div class="d-flex align-items-center flex-wrap gap-2">
                                 {% if practice.hasArchive %}
                                     {# 12.3.6 Archivio della pratica: lo ZIP dei documenti sull'Object Storage di Aruba #}
-                                    <a href="{{ path('agency_practice_archive_download', {id: practice.id}) }}" class="button button-3d button-mini button-pr m-0"
-                                       data-bs-toggle="tooltip" data-bs-title="ZIP dei documenti, dall'archivio su Aruba">Scarica archivio</a>
+                                    {{ ico.action(path('agency_practice_archive_download', {id: practice.id}), 'download', 'Scarica archivio (ZIP dei documenti, dall\'archivio su Aruba)', 'pr') }}
                                 {% else %}
                                     {# Anche le pratiche archiviate prima dell'archivio su Aruba: i loro file sono ancora sul server. #}
-                                    <a href="{{ path('agency_practice_documents_download', {id: practice.id}) }}" class="button button-3d button-mini button-pr m-0">Scarica documenti</a>
+                                    {{ ico.action(path('agency_practice_documents_download', {id: practice.id}), 'download', 'Scarica documenti', 'pr') }}
                                 {% endif %}
                                 {% if canEditDocuments %}
                                     {# 12.3.2.7 Invia notifica aggiornamento file #}
-                                    <a href="javascript:practiceNotifyShow()" class="button button-3d button-mini button-green m-0">Invia notifica</a>
-                                    {# 12.3.2.6 Nuovo allegato: la riga documentale si sceglie nel modale. #}
-                                    {{ ico.action('javascript:documentNewOpen()', 'add', 'Nuovo allegato', 'green') }}
+                                    {{ ico.action('javascript:practiceNotifyShow()', 'send', 'Invia notifica', 'green') }}
                                 {% endif %}
                             </div>
                         </div>

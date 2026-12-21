@@ -110,13 +110,11 @@
                             <div class="d-flex align-items-center flex-wrap gap-2">
                                 {% if practice.hasArchive %}
                                     {# 12.3.6 Archivio della pratica: lo ZIP dei documenti sull'Object Storage di Aruba #}
-                                    <a href="{{ path('notary_practice_archive_download', {id: practice.id}) }}" class="button button-3d button-mini button-pr m-0"
-                                       data-bs-toggle="tooltip" data-bs-title="ZIP dei documenti, dall'archivio su Aruba">Scarica archivio</a>
+                                    {{ ico.action(path('notary_practice_archive_download', {id: practice.id}), 'download', 'Scarica archivio (ZIP dei documenti, dall\'archivio su Aruba)', 'pr') }}
                                 {% endif %}
                                 {% if canEditDocuments %}
                                     {# 12.3.2.7 Invia notifica aggiornamento file (come nell'area agenzia) #}
-                                    <a href="javascript:practiceNotifyShow()" class="button button-3d button-mini button-green m-0">Invia notifica</a>
-                                    {{ ico.action('javascript:docNewShow()', 'add', 'Nuovo allegato', 'green') }}
+                                    {{ ico.action('javascript:practiceNotifyShow()', 'send', 'Invia notifica', 'green') }}
                                 {% endif %}
                             </div>
                         </div>

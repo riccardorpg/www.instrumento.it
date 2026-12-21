@@ -42,6 +42,12 @@
                        pulsante nel titolo della pagina, niente riga dell'header sopra. #}
                     <nav class="primary-menu on-click mobile-menu-off-canvas">
                         <ul class="menu-container">
+                            {# Telefono: il logo in cima al menu che entra da sinistra (da desktop è sopra, in side_header_profile). #}
+                            <li class="rpg_menu_logo d-lg-none">
+                                <a href="{{ block('home_path') }}">
+                                    <img src="{{ asset(PATH_GRAPHICS ~ 'logos/logo1/white.png') }}" alt="Instrumento">
+                                </a>
+                            </li>
                             {% block role_menu %}{% endblock %}
                         </ul>
                     </nav>

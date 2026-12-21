@@ -129,6 +129,10 @@
         z-index: 1030;
     }
 }
+/* Logo in cima al menu da telefono. */
+.rpg_menu_logo { list-style: none; padding: 0 0 15px; margin-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, .2); }
+.rpg_menu_logo img { display: block; width: 100%; max-width: 160px; height: auto; }
+
 /* Pulsante del menu nel titolo della pagina: quadrato blu primary con l'icona bianca. */
 .internal-area .page-title .rpg_menu_trigger {
     display: inline-flex;

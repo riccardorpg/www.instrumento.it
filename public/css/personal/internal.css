@@ -37,7 +37,8 @@
     --rpg-accent-rgb: 96, 165, 250;
     --rpg-ink: #111111;                 /* contrasto: testi scuri, voce attiva del menu */
     --rpg-black: #000000;               /* contrasto forte */
-    --rpg-surface: #60a5fa;             /* fondo pieno azzurro: pulsante "Elenco azioni" da telefono */
+    --rpg-surface: #60a5fa;             /* fondo pieno azzurro: intestazioni delle card, pulsante "Elenco azioni" da telefono */
+    --rpg-gutter: 20px;                 /* margine laterale unico di intestazione, action bar e contenuto */
     --rpg-side-bg: #1d4ed8;             /* pannello laterale: blu scuro, ci sta il logo bianco (marchio azzurro) */
     --rpg-side-active: #bfdbfe;         /* voce attiva / al passaggio nel pannello laterale */
     --rpg-page-bg: #f3f4f6;             /* fondo del contenuto, su cui stanno le card bianche */
@@ -184,14 +185,31 @@
 .internal-area .bg_pr { background-color: var(--eb-brand) !important; }
 .internal-area #header-wrap { background-color: var(--rpg-side-bg) !important; }
 
-/* ----- Contenuto: fondo grigio chiaro su cui stanno le card bianche, margini di 2rem ----- */
+/* ----- Tutta la larghezza: intestazione, action bar e contenuto senza il container centrato,
+   con un solo margine laterale (--rpg-gutter). Il container del pannello laterale non cambia. ----- */
+.internal-area .page-title > .container,
+.internal-area #actionBar > .container,
+.internal-area .content-wrap > .container,
+.internal-area .content-wrap > .container-fluid {
+    max-width: none !important;
+    width: 100% !important;
+    padding-left: var(--rpg-gutter) !important;
+    padding-right: var(--rpg-gutter) !important;
+}
+/* Le voci dell'action bar stanno a filo dei margini: la prima a sinistra, l'ultima a destra. */
+@media (min-width: 768px) {
+    .internal-area #actionBar .navbar-nav:first-child > .nav-item:first-child > .nav-link { padding-left: 0; }
+    .internal-area #actionBar .navbar-nav:last-child > .nav-item:last-child > .nav-link { padding-right: 0; }
+}
+
+/* ----- Contenuto: fondo grigio chiaro su cui stanno le card bianche ----- */
 .internal-area #content,
 .internal-area .content-wrap { background-color: var(--rpg-page-bg); }
 /* Il grigio arriva fino in fondo alla finestra anche con poco contenuto: il wrapper è alto almeno
    quanto la finestra e ha lo stesso fondo (intestazione e action bar hanno il loro). */
 body.internal-area { background-color: var(--rpg-page-bg); }
 .internal-area #wrapper { min-height: 100vh; min-height: 100dvh; background-color: var(--rpg-page-bg) !important; }
-.internal-area .content-wrap { --cnvs-content-padding: 2rem; }
+.internal-area .content-wrap { --cnvs-content-padding: var(--rpg-gutter); }
 
 /* ----- Titoli di sezione nei contenuti: #111, peso 600, non maiuscoli ----- */
 .internal-area .content-wrap h5:not(.modal-title):not(.rpg_keep),
@@ -206,7 +224,7 @@ body.internal-area { background-color: var(--rpg-page-bg); }
 [data-theme-resolved="dark"] .internal-area .content-wrap h6:not(.modal-title):not(.rpg_keep) { color: var(--dm-text) !important; }
 
 /* ----- Card: ogni blocco delle pagine interne. Bianca, arrotondata, senza bordo, ombra leggera;
-   intestazione bianca con il titolo (h5) a sinistra e le icone-azione a destra, separata da un filo.
+   intestazione azzurra con il titolo (h5) bianco a sinistra e le icone-azione a destra.
    Nel corpo tabelle chiave/valore (table-borderless table-hover) o elenchi (card-body p-0). ----- */
 .internal-area .content-wrap .card {
     background-color: var(--dm-surface);
@@ -222,12 +240,14 @@ body.internal-area { background-color: var(--rpg-page-bg); }
     gap: .5rem;
     min-height: 56px;
     padding: .75rem 1.25rem;
-    background-color: transparent !important;
-    border-bottom: 1px solid var(--rpg-line);
+    background-color: var(--rpg-surface) !important;
+    border-bottom: 0;
+    color: #fff;
 }
 .internal-area .content-wrap .card > .card-header:first-child { border-radius: 12px 12px 0 0; }
 .internal-area .content-wrap .card > .card-header h5,
-.internal-area .content-wrap .card > .card-header h6 { margin: 0 !important; font-size: 15px !important; font-weight: 600; }
+.internal-area .content-wrap .card > .card-header h6 { margin: 0 !important; font-size: 15px !important; font-weight: 600; color: #fff !important; }
+.internal-area .content-wrap .card > .card-header .op_07 { color: #fff; }
 .internal-area .content-wrap .card > .card-header .icon_action { margin: 0; }
 .internal-area .content-wrap .card > .card-header a.d-inline-block:last-child { margin-right: 0 !important; }
 .internal-area .content-wrap .card > .card-body { padding: 1rem 1.25rem; }

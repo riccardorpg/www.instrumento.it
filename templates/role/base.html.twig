@@ -38,12 +38,9 @@
                             <img src="{{ asset(PATH_GRAPHICS ~ 'logos/logo1/white.png') }}" alt="Instrumento" class="img_profile">
                         </a>
                     </div>
-                    <div class="primary-menu-trigger">
-                        <button class="cnvs-hamburger" type="button" title="Open Mobile Menu">
-                            <span class="cnvs-hamburger-box"><span class="cnvs-hamburger-inner"></span></span>
-                        </button>
-                    </div>
-                    <nav class="primary-menu on-click">
+                    {# Sotto 992px il menu entra da sinistra (mobile-menu-off-canvas di Canvas): lo apre il
+                       pulsante nel titolo della pagina, niente riga dell'header sopra. #}
+                    <nav class="primary-menu on-click mobile-menu-off-canvas">
                         <ul class="menu-container">
                             {% block role_menu %}{% endblock %}
                         </ul>
@@ -61,6 +58,10 @@
         <section class="page-title">
             <div class="container">
                 <div class="page-title-row">
+                    {# Telefono e tablet: apre il menu laterale (Canvas aggancia ogni .primary-menu-trigger). #}
+                    <button type="button" class="primary-menu-trigger rpg_menu_trigger d-lg-none" aria-label="Apri il menu">
+                        <i class="bi-list"></i>
+                    </button>
                     <div class="page-title-content">
                         <h1>{% block role_page_title_inner %}{% endblock %}</h1>
                         <nav aria-label="breadcrumb">
@@ -115,6 +116,16 @@
     <script type="text/javascript" src="{{ asset('js/personal/utilities.js') }}"></script>
     {# Datepicker di tutti i campi data (anche nei modali): un solo init per l'area riservata. #}
     {% include 'components/js/datepicker_js.html.twig' %}
+
+    {# Menu laterale da telefono: un clic fuori dal menu lo chiude. #}
+    <script>
+        document.addEventListener('click', function (e) {
+            if (!document.body.classList.contains('primary-menu-open')) return;
+            if (e.target.closest('.menu-container, .primary-menu-trigger')) return;
+            var trigger = document.querySelector('.rpg_menu_trigger');
+            if (trigger) trigger.click();
+        });
+    </script>
 
     {# Scroll orizzontale su mobile: avvolge ogni .table in un .table-responsive. #}
     <script>

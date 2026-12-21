@@ -102,20 +102,52 @@
 .side-header .menu-container .menu-item.current > .menu-link,
 .side-header .menu-container .menu-item.current > .menu-link > div { color: var(--rpg-side-active) !important; }
 .side-header button.sub-menu-trigger { color: #fff !important; }
-.side-header .cnvs-hamburger .cnvs-hamburger-inner,
-.side-header .cnvs-hamburger .cnvs-hamburger-inner::after,
-.side-header .cnvs-hamburger .cnvs-hamburger-inner::before { background: #fff; }
-.side-header .primary-menu-trigger { border: 1px solid #fff !important; }
 .is-expanded-menu.side-header .primary-menu::after { display: none; }
 .is-expanded-menu.side-header .menu-item:not(:first-child) { margin: 0 !important; }
 .is-expanded-menu.side-header .menu-link { padding: 5px 0 !important; }
 .is-expanded-menu.side-header .sub-menu-container .menu-link { padding: 3px 0 !important; }
 .is-expanded-menu.side-header .sub-menu-container { background: transparent !important; border: none !important; padding-left: 12px !important; }
 
-/* Sotto 992px il pannello laterale non c'è: il menu si apre con l'hamburger dell'header. */
-@media (max-width: 991px) {
-    .side-header .menu-container { margin-bottom: 20px; }
+/* Sotto 992px il pannello laterale non c'è e nemmeno la riga dell'header: il menu entra da sinistra
+   (mobile-menu-off-canvas) col pulsante blu nel titolo della pagina, sopra un velo scuro. */
+@media (max-width: 991.98px) {
+    .internal-area #header { position: relative; z-index: 1040 !important; min-height: 0 !important; height: 0; border: 0 !important; }
+    .internal-area #header-wrap,
+    .internal-area #header .header-row { min-height: 0 !important; height: 0; padding: 0 !important; border: 0 !important; background: transparent !important; }
+    .internal-area .header-wrap-clone { display: none !important; }
+    body.internal-area:not(.is-expanded-menu) #header .mobile-menu-off-canvas .menu-container {
+        --cnvs-mobile-menu-off-canvas-width: 260px;
+        background-color: var(--rpg-side-bg) !important;
+        border-right: 0 !important;
+        padding: 20px 20px 60px !important;
+    }
+    body.internal-area.primary-menu-open::after {
+        content: '';
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, .45);
+        z-index: 1030;
+    }
 }
+/* Pulsante del menu nel titolo della pagina: quadrato blu primary con l'icona bianca. */
+.internal-area .page-title .rpg_menu_trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background-color: var(--eb-brand);
+    color: #fff;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+.internal-area .page-title .rpg_menu_trigger:hover { background-color: var(--eb-brand-dark); }
+@media (min-width: 992px) { .internal-area .page-title .rpg_menu_trigger { display: none !important; } }
 
 /* ----- Intestazione pagina compatta: fondo bianco, titolo maiuscolo #111, breadcrumb piccola
    sotto il titolo (voce corrente in blu), filo grigio sotto. ----- */
@@ -126,7 +158,7 @@
     --cnvs-page-title-padding: 0;
 }
 .internal-area .page-title .page-title-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
-.internal-area .page-title .page-title-content { width: auto; flex: 1 1 auto; max-width: none; }
+.internal-area .page-title .page-title-content { width: auto; flex: 1 1 0; min-width: 0; max-width: none; }
 .internal-area .page-title .page-title-right:empty { display: none; }
 
 /* Spazio della licenza (area agenzia): percentuale occupata con una barretta, apre il modale. */

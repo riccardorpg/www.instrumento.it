@@ -28,10 +28,7 @@
                         <thead>
                             <tr class="tr_filter">
                                 <td>
-                                    <div class="d-flex align-items-center gap-1">
-                                        {{ ico.action(path('remove_filter', {route: 'admin_external_accounts'}), 'close', 'Escludi filtro', 'red') }}
-                                        <input form="externalFilter" name="f_name" value="{{ filters.name }}" class="form-control form-control-sm">
-                                    </div>
+                                    <input form="externalFilter" name="f_name" value="{{ filters.name }}" class="form-control form-control-sm">
                                 </td>
                                 <td><input form="externalFilter" name="f_surname" value="{{ filters.surname }}" class="form-control form-control-sm"></td>
                                 <td><input form="externalFilter" name="f_email" value="{{ filters.email }}" class="form-control form-control-sm"></td>
@@ -44,6 +41,7 @@
                                     <button form="externalFilter" type="submit" class="btn p-0 border-0 bg-transparent" data-bs-toggle="tooltip" data-bs-title="Filtra">
                                         <img src="{{ asset(PATH_GRAPHICS ~ 'icons/search.png') }}" class="icon_action icon_green" alt="Filtra">
                                     </button>
+                                    {{ ico.action(path('remove_filter', {route: 'admin_external_accounts'}), 'close', 'Escludi filtro', 'red') }}
                                 </td>
                             </tr>
                             <tr>

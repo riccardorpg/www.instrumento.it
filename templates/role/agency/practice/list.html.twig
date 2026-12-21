@@ -51,12 +51,9 @@
                             <tr class="tr_filter">
                                 {# Contrassegno e tag: scelta multipla in modale #}
                                 <td>
-                                    <div class="d-flex align-items-center gap-1">
-                                        {{ ico.action(path('remove_filter', {route: 'agency_practices'}), 'close', 'Azzera filtri', 'red') }}
-                                        <input form="practiceFilter" type="text" class="form-control form-control-sm cursor_p" id="filter_multi_value_2"
-                                               readonly onclick="filterMulti2()" autocomplete="off">
-                                        <input form="practiceFilter" type="hidden" id="filter_multi_id_2" name="f_mark" value="{{ filters.mark }}">
-                                    </div>
+                                    <input form="practiceFilter" type="text" class="form-control form-control-sm cursor_p" id="filter_multi_value_2"
+                                           readonly onclick="filterMulti2()" autocomplete="off">
+                                    <input form="practiceFilter" type="hidden" id="filter_multi_id_2" name="f_mark" value="{{ filters.mark }}">
                                 </td>
                                 <td>
                                     <input form="practiceFilter" type="text" class="form-control form-control-sm cursor_p" id="filter_multi_value_3"
@@ -84,6 +81,7 @@
                                     <button form="practiceFilter" type="submit" class="btn p-0 border-0 bg-transparent" data-bs-toggle="tooltip" data-bs-title="Filtra">
                                         <img src="{{ asset(PATH_GRAPHICS ~ 'icons/search.png') }}" class="icon_action icon_green" alt="Filtra">
                                     </button>
+                                    {{ ico.action(path('remove_filter', {route: 'agency_practices'}), 'close', 'Azzera filtri', 'red') }}
                                 </td>
                             </tr>
                             <tr>

@@ -30,16 +30,14 @@
                 <tr class="tr_filter">
                     <td></td>
                     <td>
-                        <div class="d-flex align-items-center gap-1">
-                            {{ ico.action(path('remove_filter', {route: indexRoute}), 'close', 'Escludi filtro', 'red') }}
-                            <input form="{{ prefix }}Filter" name="f_value" value="{{ filters.value }}" class="form-control form-control-sm">
-                        </div>
+                        <input form="{{ prefix }}Filter" name="f_value" value="{{ filters.value }}" class="form-control form-control-sm">
                     </td>
                     <td></td>
                     <td class="txt_a_c text-nowrap">
                         <button form="{{ prefix }}Filter" type="submit" class="btn p-0 border-0 bg-transparent" data-bs-toggle="tooltip" data-bs-title="Filtra">
                             <img src="{{ asset(PATH_GRAPHICS ~ 'icons/search.png') }}" class="icon_action icon_green" alt="Filtra">
                         </button>
+                        {{ ico.action(path('remove_filter', {route: indexRoute}), 'close', 'Escludi filtro', 'red') }}
                     </td>
                 </tr>
                 <tr>

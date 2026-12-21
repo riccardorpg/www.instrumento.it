@@ -47,7 +47,7 @@
                                 <thead>
                                     <tr class="tr_filter">
                                         {# Stato: solo ordinamento, nessun filtro #}
-                                        <td class="txt_a_c">{{ ico.action(path('remove_filter', {route: 'admin_licenses'}), 'close', 'Escludi filtro', 'red') }}</td>
+                                        <td></td>
                                         {# Tipo: multi-selezione #}
                                         <td>
                                             <input form="licensesFilter" type="text" class="form-control form-control-sm cursor_p" id="filter_multi_value_2" readonly onclick="filterMulti2()" autocomplete="off">
@@ -59,11 +59,12 @@
                                         <td><input form="licensesFilter" type="text" class="form-control form-control-sm daterange" id="daterange_licenses_created" name="f_created" value="{{ filters.created }}" autocomplete="off"></td>
                                         <td><input form="licensesFilter" type="text" class="form-control form-control-sm daterange" id="daterange_licenses_started" name="f_started" value="{{ filters.started }}" autocomplete="off"></td>
                                         <td><input form="licensesFilter" type="text" class="form-control form-control-sm daterange" id="daterange_licenses" name="f_expiry" value="{{ filters.expiry }}" autocomplete="off"></td>
-                                        {# Azioni: Filtra #}
+                                        {# Azioni: Filtra ed Escludi filtro #}
                                         <td class="txt_a_c text-nowrap">
                                             <button form="licensesFilter" type="submit" class="btn p-0 border-0 bg-transparent" data-bs-toggle="tooltip" data-bs-title="Filtra">
                                                 <img src="{{ asset(PATH_GRAPHICS ~ 'icons/search.png') }}" class="icon_action icon_green" alt="Filtra">
                                             </button>
+                                            {{ ico.action(path('remove_filter', {route: 'admin_licenses'}), 'close', 'Escludi filtro', 'red') }}
                                         </td>
                                     </tr>
                                     <tr>

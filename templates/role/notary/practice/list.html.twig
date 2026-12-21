@@ -43,12 +43,9 @@
                     <table class="table table-hover align-middle m_b_none v_a_m">
                         <thead>
                             <tr class="tr_filter">
-                                {# Codice, con "Escludi filtro" a sinistra #}
+                                {# Codice #}
                                 <td>
-                                    <div class="d-flex align-items-center gap-1">
-                                        {{ ico.action(path('remove_filter', {route: 'notary_practices'}), 'close', 'Escludi filtro', 'red') }}
-                                        <input form="practicesFilter" name="f_q" value="{{ filters.q }}" class="form-control form-control-sm">
-                                    </div>
+                                    <input form="practicesFilter" name="f_q" value="{{ filters.q }}" class="form-control form-control-sm">
                                 </td>
                                 {# Agenzia: scelta multipla in modale #}
                                 <td>
@@ -64,6 +61,7 @@
                                     <button form="practicesFilter" type="submit" class="btn p-0 border-0 bg-transparent" data-bs-toggle="tooltip" data-bs-title="Filtra">
                                         <img src="{{ asset(PATH_GRAPHICS ~ 'icons/search.png') }}" class="icon_action icon_green" alt="Filtra">
                                     </button>
+                                    {{ ico.action(path('remove_filter', {route: 'notary_practices'}), 'close', 'Escludi filtro', 'red') }}
                                 </td>
                             </tr>
                             <tr>

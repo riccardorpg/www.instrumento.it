@@ -38,14 +38,11 @@
                             <tr class="tr_filter">
                                 {# 10.1.6 Stato: select attivi/sospesi #}
                                 <td>
-                                    <div class="d-flex align-items-center gap-1">
-                                        {{ ico.action(path('remove_filter', {route: 'agency_staff'}), 'close', 'Escludi filtro', 'red', 'icon_sm') }}
-                                        <select form="staffFilter" name="f_active" class="form-select form-select-sm">
-                                            <option value="">Tutti</option>
-                                            <option value="1"{{ filters.active == '1' ? ' selected' : '' }}>Attivi</option>
-                                            <option value="0"{{ filters.active == '0' ? ' selected' : '' }}>Sospesi</option>
-                                        </select>
-                                    </div>
+                                    <select form="staffFilter" name="f_active" class="form-select form-select-sm">
+                                        <option value="">Tutti</option>
+                                        <option value="1"{{ filters.active == '1' ? ' selected' : '' }}>Attivi</option>
+                                        <option value="0"{{ filters.active == '0' ? ' selected' : '' }}>Sospesi</option>
+                                    </select>
                                 </td>
                                 <td><input form="staffFilter" name="f_surname" value="{{ filters.surname }}" class="form-control form-control-sm"></td>
                                 <td><input form="staffFilter" name="f_name" value="{{ filters.name }}" class="form-control form-control-sm"></td>
@@ -60,6 +57,7 @@
                                     <button form="staffFilter" type="submit" class="btn p-0 border-0 bg-transparent" data-bs-toggle="tooltip" data-bs-title="Filtra">
                                         <img src="{{ asset(PATH_GRAPHICS ~ 'icons/search.png') }}" class="icon_action icon_sm icon_green" alt="Filtra">
                                     </button>
+                                    {{ ico.action(path('remove_filter', {route: 'agency_staff'}), 'close', 'Escludi filtro', 'red', 'icon_sm') }}
                                 </td>
                             </tr>
                             <tr>

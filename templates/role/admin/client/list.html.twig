@@ -34,8 +34,8 @@
                     <table class="table table-hover align-middle m_b_none v_a_m">
                         <thead>
                             <tr class="tr_filter">
-                                {# 1 Stato: solo ordinamento, qui l'esclusione dei filtri #}
-                                <td class="txt_a_r">{{ ico.action(path('remove_filter', {route: 'admin_clients'}), 'close', 'Escludi filtro', 'red') }}</td>
+                                {# 1 Stato: solo ordinamento #}
+                                <td></td>
                                 {# 2 Codice #}
                                 <td><input form="clientsFilter" name="f_code" value="{{ filters.code }}" class="form-control form-control-sm"></td>
                                 {# 3 Tipo: multi-selezione #}
@@ -52,11 +52,12 @@
                                 </td>
                                 {# 6 Scadenza: daterange #}
                                 <td><input form="clientsFilter" type="text" class="form-control form-control-sm daterange" id="daterange_clients" name="f_expiry" value="{{ filters.expiry }}" autocomplete="off"></td>
-                                {# 7 Azioni: Filtra #}
+                                {# 7 Azioni: Filtra ed Escludi filtro #}
                                 <td class="txt_a_l text-nowrap">
                                     <button form="clientsFilter" type="submit" class="btn p-0 border-0 bg-transparent" data-bs-toggle="tooltip" data-bs-title="Filtra">
                                         <img src="{{ asset(PATH_GRAPHICS ~ 'icons/search.png') }}" class="icon_action icon_green" alt="Filtra">
                                     </button>
+                                    {{ ico.action(path('remove_filter', {route: 'admin_clients'}), 'close', 'Escludi filtro', 'red') }}
                                 </td>
                             </tr>
                             <tr>

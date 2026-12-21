@@ -32,12 +32,9 @@
                     <table class="table table-hover align-middle m_b_none v_a_m">
                         <thead>
                             <tr class="tr_filter">
-                                {# 1 Notaio (con Escludi filtro a sx) #}
+                                {# 1 Notaio #}
                                 <td>
-                                    <div class="d-flex align-items-center gap-1">
-                                        {{ ico.action(path('remove_filter', {route: 'admin_notaries'}), 'close', 'Escludi filtro', 'red') }}
-                                        <input form="notariesFilter" name="f_q" value="{{ filters.q }}" class="form-control form-control-sm">
-                                    </div>
+                                    <input form="notariesFilter" name="f_q" value="{{ filters.q }}" class="form-control form-control-sm">
                                 </td>
                                 {# 2 E-mail #}
                                 <td><input form="notariesFilter" name="f_email" value="{{ filters.email }}" class="form-control form-control-sm"></td>
@@ -50,11 +47,12 @@
                                         {% endfor %}
                                     </select>
                                 </td>
-                                {# 4 Azioni: filtra a dx #}
+                                {# 4 Azioni: Filtra ed Escludi filtro #}
                                 <td class="txt_a_c text-nowrap">
                                     <button form="notariesFilter" type="submit" class="btn p-0 border-0 bg-transparent" data-bs-toggle="tooltip" data-bs-title="Filtra">
                                         <img src="{{ asset(PATH_GRAPHICS ~ 'icons/search.png') }}" class="icon_action icon_green" alt="Filtra">
                                     </button>
+                                    {{ ico.action(path('remove_filter', {route: 'admin_notaries'}), 'close', 'Escludi filtro', 'red') }}
                                 </td>
                             </tr>
                             <tr>

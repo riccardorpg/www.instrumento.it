@@ -245,6 +245,9 @@
 
         <div id="divModals" class="clearfix">
             {% block modals %}{% endblock %}
+            {# Modali del layout dell'area (es. spazio della licenza in role/agency/layout): le pagine
+               ridefiniscono "modals", questo blocco resta al layout. #}
+            {% block layout_modals %}{% endblock %}
         </div>
     </body>
 </html>

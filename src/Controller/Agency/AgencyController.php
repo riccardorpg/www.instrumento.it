@@ -8,7 +8,6 @@ use App\Entity\Practice;
 use App\Entity\PracticeAlert;
 use App\Entity\PracticeDocument;
 use App\Entity\User as StaffUser;
-use App\Service\CompanyService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -21,25 +20,18 @@ class AgencyController extends AbstractController
 {
     use AgencyContextTrait;
 
-    /** 9. Scrivania: spazio licenza (9.1), avvisi e documenti da verificare (9.2), pratiche contrassegnate (9.3). */
+    /** 9. Scrivania: avvisi e documenti da verificare (9.2), pratiche contrassegnate (9.3).
+     *  Lo spazio della licenza (9.1) è nel modale aperto dal titolo di ogni pagina (storage_usage()). */
     #[Route('', name: 'agency_index', methods: ['GET'])]
-    public function agencyIndex(CompanyService $companyService, EntityManagerInterface $em): Response
+    public function agencyIndex(EntityManagerInterface $em): Response
     {
         $company = $this->company();
         $user = $this->getUser();
-
-        // 9.1 Spazio: quello occupato dai file caricati nelle pratiche dell'agenzia.
-        $usedMb = $companyService->getStorageUsedMb($company);
-        $quotaMb = $company->getStorageQuotaMb() ?? 0;
 
         // 9.2 / 9.3 Come nell'elenco pratiche, chi non è amministratore vede solo le sue.
         $onlyMine = $user instanceof StaffUser && !$user->isAdmin() ? $user : null;
 
         return $this->render('role/agency/index.html.twig', [
-            'company' => $company,
-            'usedMb' => $usedMb,
-            'quotaMb' => $quotaMb,
-            'usedPercent' => $quotaMb > 0 ? min(100, round($usedMb / $quotaMb * 100, 1)) : 0,
             'alerts' => $this->alerts($em, $company, $onlyMine),
             // Documenti che il notaio ha rimandato all'agenzia ("da verificare agenzia")
             'toVerify' => $em->getRepository(PracticeDocument::class)->findToVerifyForAgency($company, $onlyMine?->getId()),

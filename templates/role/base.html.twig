@@ -5,6 +5,7 @@
    Blocchi per le pagine figlie:
      home_path, role_menu, role_page_title_inner, role_page_title_breadcrumb,
      sub_menu_left/center/right, role_content, modals, page_stylesheets, page_javascripts
+     Per i layout delle aree: role_page_title_right, layout_modals
    =========================================================================== #}
 {% extends 'base.html.twig' %}
 
@@ -68,6 +69,8 @@
                             </ol>
                         </nav>
                     </div>
+                    {# A destra del titolo: indicatori del layout dell'area (es. spazio della licenza). #}
+                    <div class="page-title-right">{% block role_page_title_right %}{% endblock %}</div>
                 </div>
             </div>
         </section>

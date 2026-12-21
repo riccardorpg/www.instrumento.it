@@ -125,7 +125,32 @@
     padding: 14px 0;
     --cnvs-page-title-padding: 0;
 }
-.internal-area .page-title .page-title-row { display: block; }
+.internal-area .page-title .page-title-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.internal-area .page-title .page-title-content { width: auto; flex: 1 1 auto; max-width: none; }
+.internal-area .page-title .page-title-right:empty { display: none; }
+
+/* Spazio della licenza (area agenzia): percentuale occupata con una barretta, apre il modale. */
+.rpg_storage_badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    background: rgba(var(--eb-brand-rgb), .08);
+    border: 1px solid rgba(var(--eb-brand-rgb), .25);
+    color: var(--eb-brand);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color .15s ease;
+}
+.rpg_storage_badge:hover { background: rgba(var(--eb-brand-rgb), .16); }
+.rpg_storage_bar { display: inline-block; width: 70px; height: 6px; background: rgba(var(--eb-brand-rgb), .18); position: relative; overflow: hidden; }
+.rpg_storage_bar > span { position: absolute; inset: 0 auto 0 0; background: var(--eb-brand); }
+.rpg_storage_badge.is-warning { color: #b45309; border-color: rgba(217, 119, 6, .4); background: rgba(217, 119, 6, .08); }
+.rpg_storage_badge.is-warning .rpg_storage_bar > span { background: #d97706; }
+.rpg_storage_badge.is-danger { color: #b91c1c; border-color: rgba(220, 38, 38, .4); background: rgba(220, 38, 38, .08); }
+.rpg_storage_badge.is-danger .rpg_storage_bar > span { background: #dc2626; }
+[data-theme-resolved="dark"] .rpg_storage_badge { color: var(--eb-brand-light); }
 .internal-area .page-title h1 { color: var(--rpg-ink) !important; font-size: 18px; font-weight: 700; text-transform: uppercase; letter-spacing: .3px; line-height: 1.3; margin: 0; }
 [data-theme-resolved="dark"] .internal-area .page-title h1 { color: var(--dm-text) !important; }
 .internal-area .page-title .breadcrumb {

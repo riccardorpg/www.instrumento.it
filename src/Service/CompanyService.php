@@ -73,4 +73,22 @@ class CompanyService
 
         return round($bytes / 1048576, 1);
     }
+
+    /**
+     * 9.1 Spazio della licenza: occupato, totale, libero (MB) e percentuale occupata (0-100).
+     *
+     * @return array{usedMb: float, quotaMb: int, freeMb: float, usedPercent: float}
+     */
+    public function getStorageUsage(Company $company): array
+    {
+        $usedMb = $this->getStorageUsedMb($company);
+        $quotaMb = $company->getStorageQuotaMb() ?? 0;
+
+        return [
+            'usedMb' => $usedMb,
+            'quotaMb' => $quotaMb,
+            'freeMb' => max(0, $quotaMb - $usedMb),
+            'usedPercent' => $quotaMb > 0 ? min(100, round($usedMb / $quotaMb * 100, 1)) : 0,
+        ];
+    }
 }

@@ -223,13 +223,13 @@ body.internal-area { background-color: var(--rpg-page-bg); }
 [data-theme-resolved="dark"] .internal-area .content-wrap h5:not(.modal-title):not(.rpg_keep),
 [data-theme-resolved="dark"] .internal-area .content-wrap h6:not(.modal-title):not(.rpg_keep) { color: var(--dm-text) !important; }
 
-/* ----- Card: ogni blocco delle pagine interne. Bianca, arrotondata, senza bordo, ombra leggera;
+/* ----- Card: ogni blocco delle pagine interne. Bianca, ad angoli vivi, senza bordo, ombra leggera;
    intestazione azzurra con il titolo (h5) bianco a sinistra e le icone-azione a destra.
    Nel corpo tabelle chiave/valore (table-borderless table-hover) o elenchi (card-body p-0). ----- */
 .internal-area .content-wrap .card {
     background-color: var(--dm-surface);
     border: 0;
-    border-radius: 12px;
+    border-radius: 0;
     box-shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 1px 3px rgba(16, 24, 40, .05);
 }
 .internal-area .content-wrap .card > .card-header {
@@ -244,7 +244,7 @@ body.internal-area { background-color: var(--rpg-page-bg); }
     border-bottom: 0;
     color: #fff;
 }
-.internal-area .content-wrap .card > .card-header:first-child { border-radius: 12px 12px 0 0; }
+.internal-area .content-wrap .card > .card-header:first-child { border-radius: 0; }
 .internal-area .content-wrap .card > .card-header h5,
 .internal-area .content-wrap .card > .card-header h6 { margin: 0 !important; font-size: 15px !important; font-weight: 600; color: #fff !important; }
 .internal-area .content-wrap .card > .card-header .op_07 { color: #fff; }
@@ -253,7 +253,7 @@ body.internal-area { background-color: var(--rpg-page-bg); }
 .internal-area .content-wrap .card > .card-body { padding: 1rem 1.25rem; }
 .internal-area .content-wrap .card > .card-body.py-2 { padding-top: .5rem; padding-bottom: .5rem; }
 /* Elenchi: la tabella arriva ai bordi della card e, se larga, scorre in orizzontale dentro. */
-.internal-area .content-wrap .card > .card-body.p-0 { padding: 0; overflow-x: auto; border-radius: 0 0 12px 12px; }
+.internal-area .content-wrap .card > .card-body.p-0 { padding: 0; overflow-x: auto; border-radius: 0; }
 .internal-area .content-wrap .card > .card-body.p-0 > .table,
 .internal-area .content-wrap .card > .card-body.p-0 > .table-responsive > .table { margin: 0; }
 .internal-area .content-wrap .card > .card-body.p-0 > .table tr > :first-child,
@@ -300,8 +300,8 @@ body.internal-area { background-color: var(--rpg-page-bg); }
 /* Riga-pannello a tendina (allegati del documento): niente evidenza al passaggio. */
 .internal-area .table-hover > tbody > tr:hover > td.p-0.border-0 { background-color: transparent !important; }
 
-/* Icone-azione tonde, come pulsanti a contorno. */
-.internal-area .icon_action { border-radius: 50%; padding: 5px; }
+/* Icone-azione quadrate, ad angoli vivi, come le card. */
+.internal-area .icon_action { border-radius: 0; padding: 4px; }
 
 /* ----- Schede a tab: testi piccoli su un filo grigio, la attiva in blu e sottolineata ----- */
 .internal-area .nav-tabs {

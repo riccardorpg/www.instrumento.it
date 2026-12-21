@@ -38,7 +38,7 @@ class PracticeRepository extends ServiceEntityRepository
 
         // Ordinamento per tag: una pratica può averne più d'uno, conta il primo in ordine alfabetico.
         $qb->addSelect('(SELECT MIN(st.value) FROM ' . Practice::class . ' sp JOIN sp.tags st WHERE sp.id = p.id) AS HIDDEN tagSort');
-        $this->applySort($qb, $filters, ['p.createdAt', 'p.mortgage', 'p.number', 'p.address', 'm.value', 'tagSort'], 'p.number', 'asc');
+        $this->applySort($qb, $filters, ['p.createdAt', 'p.expectedDeedDate', 'p.mortgage', 'p.number', 'p.address', 'm.value', 'tagSort'], 'p.number', 'asc');
 
         return $qb->getQuery();
     }
@@ -87,6 +87,14 @@ class PracticeRepository extends ServiceEntityRepository
         if ($filters['createdEnd'] !== null) {
             $qb->andWhere('p.createdAt <= :createdEnd');
             $params['createdEnd'] = $filters['createdEnd'];
+        }
+        if ($filters['deedStart'] !== null) {
+            $qb->andWhere('p.expectedDeedDate >= :deedStart');
+            $params['deedStart'] = $filters['deedStart']->format('Y-m-d');
+        }
+        if ($filters['deedEnd'] !== null) {
+            $qb->andWhere('p.expectedDeedDate <= :deedEnd');
+            $params['deedEnd'] = $filters['deedEnd']->format('Y-m-d');
         }
         if ($filters['mortgage'] !== '') {
             $qb->andWhere('p.mortgage = :mortgage');

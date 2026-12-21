@@ -81,6 +81,10 @@ class Practice implements CompanyOwnedInterface
     #[ORM\Column(name: 'zip_ref_id', type: 'integer', nullable: true)]
     private ?int $zipRefId = null;
 
+    /** Data prevista per il rogito: facoltativa, filtrabile nell'elenco delle pratiche. */
+    #[ORM\Column(name: 'expected_deed_date', type: 'date_immutable', nullable: true)]
+    private ?\DateTimeImmutable $expectedDeedDate = null;
+
     #[ORM\Column(name: 'status', type: 'string', length: 20)]
     private string $status = self::STATUS_OPEN;
 
@@ -206,6 +210,18 @@ class Practice implements CompanyOwnedInterface
     public function setCreatedAt(\DateTimeImmutable $createdAt): static
     {
         $this->createdAt = $createdAt;
+
+        return $this;
+    }
+
+    public function getExpectedDeedDate(): ?\DateTimeImmutable
+    {
+        return $this->expectedDeedDate;
+    }
+
+    public function setExpectedDeedDate(?\DateTimeImmutable $expectedDeedDate): static
+    {
+        $this->expectedDeedDate = $expectedDeedDate;
 
         return $this;
     }

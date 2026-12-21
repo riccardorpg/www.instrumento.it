@@ -76,7 +76,12 @@
                                     <input form="practiceFilter" type="text" id="practiceFilter_created" name="f_created" value="{{ filters.created }}"
                                            class="form-control form-control-sm cursor_p" autocomplete="off" readonly>
                                 </td>
-                                <td colspan="2" class="txt_a_l text-nowrap">
+                                {# Rogito previsto: intervallo #}
+                                <td>
+                                    <input form="practiceFilter" type="text" id="practiceFilter_deed" name="f_deed" value="{{ filters.deed }}"
+                                           class="form-control form-control-sm cursor_p" autocomplete="off" readonly>
+                                </td>
+                                <td class="txt_a_l text-nowrap">
                                     <button form="practiceFilter" type="submit" class="btn p-0 border-0 bg-transparent" data-bs-toggle="tooltip" data-bs-title="Filtra">
                                         <img src="{{ asset(PATH_GRAPHICS ~ 'icons/search.png') }}" class="icon_action icon_green" alt="Filtra">
                                     </button>
@@ -92,7 +97,7 @@
                                 <th>Acquirente</th>
                                 <th class="td_w_100p">{{ ico.sort('Mutuo', 'p.mortgage') }}</th>
                                 <th class="td_w_120p">{{ ico.sort('Data cr.', 'p.createdAt', 'Data creazione') }}</th>
-                                <th class="td_w_100p txt_a_c">Spazio</th>
+                                <th class="td_w_120p">{{ ico.sort('Rogito', 'p.expectedDeedDate', 'Rogito previsto') }}</th>
                                 <th class="td_w_100p txt_a_c">Scheda</th>
                             </tr>
                         </thead>
@@ -110,15 +115,18 @@
                                         <span class="rpg_color_dot" style="background:{{ t.color }};" data-bs-toggle="tooltip" data-bs-title="{{ t.value }}"></span>
                                     {% else %}-{% endfor %}
                                 </td>
-                                <td><a href="{{ path('agency_practice_sheet', {id: p.id}) }}"><strong>{{ p.number }}</strong></a></td>
+                                {# 12.1.8 Spazio occupato dagli allegati: nel tooltip del codice #}
+                                <td>
+                                    <a href="{{ path('agency_practice_sheet', {id: p.id}) }}" data-bs-toggle="tooltip"
+                                       data-bs-title="Spazio occupato: {{ p.sizeMb > 0 ? p.sizeMb|number_format(2, ',', '.') ~ ' MB' : '-' }}"><strong>{{ p.number }}</strong></a>
+                                </td>
                                 <td>{{ p.address ?: '-' }}</td>
                                 <td>{{ p.seller ? p.seller.fullName : '-' }}</td>
                                 <td>{{ p.buyer ? p.buyer.fullName : '-' }}</td>
                                 {% set mortgageLabel = p.mortgage ? 'Con mutuo' : 'Senza mutuo' %}
                                 <td class="txt_a_c"><img src="{{ asset(PATH_GRAPHICS ~ 'icons/' ~ (p.mortgage ? 'circle_green' : 'circle_red') ~ '.png') }}" class="icon_status" alt="{{ mortgageLabel }}" data-bs-toggle="tooltip" data-bs-title="{{ mortgageLabel }}"></td>
                                 <td>{{ p.createdAt ? p.createdAt|date('d/m/Y') : '-' }}</td>
-                                {# 12.1.8 Spazio occupato dagli allegati #}
-                                <td class="txt_a_c">{{ p.sizeMb > 0 ? p.sizeMb|number_format(2, ',', '.') ~ ' MB' : '-' }}</td>
+                                <td>{{ p.expectedDeedDate ? p.expectedDeedDate|date('d/m/Y') : '-' }}</td>
                                 {# 12.1.9 Link alla scheda #}
                                 <td class="txt_a_c">{{ ico.action(path('agency_practice_sheet', {id: p.id}), 'sheet', 'Apri la scheda', 'pr') }}</td>
                             </tr>
@@ -158,5 +166,8 @@
 {# 12.1.2 Intervallo sulla data di creazione #}
 {% include 'components/js/daterangepicker_js.html.twig' with {
     id: 'practiceFilter_created', format: 'DD/MM/YYYY', hasTimePicker: 'false'
+} only %}
+{% include 'components/js/daterangepicker_js.html.twig' with {
+    id: 'practiceFilter_deed', format: 'DD/MM/YYYY', hasTimePicker: 'false'
 } only %}
 {% endblock %}

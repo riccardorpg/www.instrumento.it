@@ -78,11 +78,17 @@
         </div>
     </div>
 
-    {# Riga 3 — 12.2.3 Data di creazione #}
-    <div class="col-md-6">
+    {# Riga 3 — 12.2.3 Data di creazione e data di rogito prevista (facoltativa) #}
+    <div class="col-md-3">
         <div {{ form_errors(form.createdAt) }}>
             <label class="form-label" for="{{ form.createdAt.vars.id }}">Data di creazione *</label>
             {{ form_widget(form.createdAt) }}
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div {{ form_errors(form.expectedDeedDate) }}>
+            <label class="form-label" for="{{ form.expectedDeedDate.vars.id }}">Rogito previsto</label>
+            {{ form_widget(form.expectedDeedDate) }}
         </div>
     </div>
 

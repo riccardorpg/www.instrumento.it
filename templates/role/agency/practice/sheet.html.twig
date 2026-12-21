@@ -85,6 +85,7 @@
                                 </tr>
                                 <tr><th>Codice</th><td>{{ practice.number }}</td></tr>
                                 <tr><th>Data creazione</th><td>{{ practice.createdAt ? practice.createdAt|date('d/m/Y') : '-' }}</td></tr>
+                                <tr><th>Rogito previsto</th><td>{{ practice.expectedDeedDate ? practice.expectedDeedDate|date('d/m/Y') : '-' }}</td></tr>
                                 <tr><th>Tipo di pratica</th><td>{{ practice.typeLabel }}</td></tr>
                                 <tr>
                                     <th>Venditore</th>

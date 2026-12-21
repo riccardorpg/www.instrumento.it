@@ -6,6 +6,7 @@ use App\Entity\Customer;
 use App\Entity\Practice;
 use App\Entity\PracticeMark;
 use App\Entity\PracticeTag;
+use App\Form\Custom\CustomDateNullableType;
 use App\Form\Custom\CustomDateType;
 use App\Form\Custom\CustomEntityHiddenType;
 use App\Form\Custom\CustomSearchType;
@@ -50,6 +51,8 @@ class PracticeType extends AbstractType
                     }
                 },
             ])
+            // Data di rogito prevista (facoltativa)
+            ->add('expectedDeedDate', CustomDateNullableType::class)
             // 12.2.7 Contrassegno (uno solo)
             ->add('mark', EntityType::class, [
                 'class' => PracticeMark::class,

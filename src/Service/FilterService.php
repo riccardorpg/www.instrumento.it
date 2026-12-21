@@ -102,10 +102,12 @@ class FilterService
             'number' => 'f_number',
             'address' => 'f_address',
             'created' => 'f_created', // "gg/mm/AAAA - gg/mm/AAAA"
-            'mark' => 'f_mark',       // id dei contrassegni separati da virgola, "none" = senza contrassegno
+            'deed' => 'f_deed',       // rogito previsto, "gg/mm/AAAA - gg/mm/AAAA"
+            'mark' => 'f_mark',      // id dei contrassegni separati da virgola, "none" = senza contrassegno
             'tag' => 'f_tag',         // id dei tag separati da virgola: pratiche con almeno uno
         ]);
         [$filters['createdStart'], $filters['createdEnd']] = self::dateRange($filters['created']);
+        [$filters['deedStart'], $filters['deedEnd']] = self::dateRange($filters['deed']);
         // Lo stato è la scheda dell'elenco, in sessione (AgencyPracticeController::agencyPracticeTab), non un filtro.
         $tab = (string) $request->getSession()->get(self::PRACTICE_TAB, Practice::STATUS_OPEN);
         $filters['status'] = isset(Practice::STATUSES[$tab]) ? $tab : Practice::STATUS_OPEN;

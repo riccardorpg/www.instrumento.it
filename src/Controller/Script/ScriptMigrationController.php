@@ -3,6 +3,7 @@
 namespace App\Controller\Script;
 
 use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\Schema\Schema;
 use Doctrine\Migrations\AbstractMigration;
 use Doctrine\Migrations\Exception\SkipMigration;
 use Doctrine\ORM\EntityManagerInterface;
@@ -180,7 +181,7 @@ class ScriptMigrationController extends AbstractController
         try {
             /** @var AbstractMigration $migration */
             $migration = new $fqcn($conn, $this->logger);
-            $schema = $conn->createSchemaManager()->introspectSchema();
+            $schema = $this->introspect($conn);
             $migration->preUp($schema);
             $migration->up($schema);
             $statements = $migration->getSql();
@@ -201,6 +202,23 @@ class ScriptMigrationController extends AbstractController
         $this->track($conn, $fqcn, $ms);
 
         return ['esito' => 'ok', 'sql' => count($statements), 'ms' => $ms];
+    }
+
+    /**
+     * Schema attuale da passare alla migration. Le nostre migration scrivono SQL con addSql() e non
+     * lo leggono: se l'introspezione fallisce (es. serverVersion del DATABASE_URL più recente del
+     * MariaDB reale, che fa cercare a DBAL colonne di information_schema che non ci sono) si passa
+     * uno schema vuoto invece di bloccare la migration.
+     */
+    private function introspect(Connection $conn): Schema
+    {
+        try {
+            return $conn->createSchemaManager()->introspectSchema();
+        } catch (\Throwable $e) {
+            $this->logger->warning('Migration: introspezione dello schema non riuscita, uso uno schema vuoto', ['errore' => $e->getMessage()]);
+
+            return new Schema();
+        }
     }
 
     private function track(Connection $conn, string $fqcn, int $ms): void

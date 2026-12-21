@@ -86,7 +86,7 @@
     {% if usage and usage.quotaMb > 0 %}
         {% set pct = usage.usedPercent %}
         <button type="button" class="rpg_storage_badge{{ pct >= 90 ? ' is-danger' : (pct >= 70 ? ' is-warning' : '') }}"
-                data-bs-toggle="modal" data-bs-target="#storageModal" title="Spazio della licenza">
+                onclick="storageShow()" title="Spazio della licenza">
             <i class="bi-hdd"></i>
             <span class="rpg_storage_bar"><span style="width: {{ pct < 3 ? 3 : pct }}%;"></span></span>
             <span>{{ pct|number_format(1, ',', '.') }}%</span>
@@ -97,6 +97,10 @@
 {% block layout_modals %}
     {% set usage = storage_usage() %}
     {% if usage %}
-        {% include 'components/modals/storage.html.twig' with {usage: usage, company: current_company()} only %}
+        {% embed 'components/modals/info.html.twig' with {type: 'storage', title: 'Spazio della licenza'} only %}
+            {% block modalBody %}
+                {% include 'role/agency/_storage_usage.html.twig' with {usage: storage_usage(), company: current_company()} only %}
+            {% endblock %}
+        {% endembed %}
     {% endif %}
 {% endblock %}
